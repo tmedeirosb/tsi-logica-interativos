@@ -1,0 +1,2647 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Livro da disciplina Introdução à Lógica e Programação (IFRN)">
+      
+      
+        <meta name="author" content="Thiago Medeiros Barros">
+      
+      
+        <link rel="canonical" href="https://tmedeirosb.github.io/tsi-logica-interativos/unidade-02-algoritmos/complementar-p-np/">
+      
+      
+        <link rel="prev" href="../codigo/">
+      
+      
+        <link rel="next" href="../../unidade-03-dados-e-operadores/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>P = NP - Fundamentos de Lógica e Algoritmos com Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../recursos/katex/katex.min.css">
+    
+      <link rel="stylesheet" href="../../recursos/livro.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#material-complementar-p--np-a-pergunta-de-um-milhão-de-dólares" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Fundamentos de Lógica e Algoritmos com Python" class="md-header__button md-logo" aria-label="Fundamentos de Lógica e Algoritmos com Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Fundamentos de Lógica e Algoritmos com Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              P = NP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Fundamentos de Lógica e Algoritmos com Python" class="md-nav__button md-logo" aria-label="Fundamentos de Lógica e Algoritmos com Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Fundamentos de Lógica e Algoritmos com Python
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programa da disciplina
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../como-estudar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Como estudar com este livro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../objetos-interativos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objetos interativos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../unidade-01-logica/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Lógica
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Lógica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidade-01-logica/desafio-lean/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desafio extra: Lean 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+            
+            
+              
+    <li class="livro-secoes">
+      <p class="livro-secoes__titulo">Seções da unidade</p>
+      
+      <ul>
+          
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#apresentação" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Apresentação</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#objetivos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Objetivos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#conexões-com-outras-unidades" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Conexões com outras unidades</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#mapa-da-unidade" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Mapa da unidade</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#palavras-chave" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Palavras-chave</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#desenvolvendo-o-conteúdo" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Desenvolvendo o conteúdo</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#11-o-que-é-lógica" class="md-nav__link livro-secao--3"><span class="md-ellipsis">1.1 O que é lógica?</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#12-argumento-premissas-e-conclusão" class="md-nav__link livro-secao--3"><span class="md-ellipsis">1.2 Argumento: premissas e conclusão</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#13-proposições" class="md-nav__link livro-secao--3"><span class="md-ellipsis">1.3 Proposições</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#14-os-princípios-da-lógica-clássica" class="md-nav__link livro-secao--3"><span class="md-ellipsis">1.4 Os princípios da lógica clássica</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#15-proposições-compostas-e-conectivos" class="md-nav__link livro-secao--3"><span class="md-ellipsis">1.5 Proposições compostas e conectivos</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#16-formalizando-frases-do-dia-a-dia" class="md-nav__link livro-secao--3"><span class="md-ellipsis">1.6 Formalizando frases do dia a dia</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#17-construindo-tabelas-verdade" class="md-nav__link livro-secao--3"><span class="md-ellipsis">1.7 Construindo tabelas-verdade</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#18-tautologia-contradição-e-contingência" class="md-nav__link livro-secao--3"><span class="md-ellipsis">1.8 Tautologia, contradição e contingência</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#19-equivalência-lógica-e-as-leis-de-de-morgan" class="md-nav__link livro-secao--3"><span class="md-ellipsis">1.9 Equivalência lógica e as Leis de De Morgan</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#110-da-regra-de-negócio-ao-caso-de-teste" class="md-nav__link livro-secao--3"><span class="md-ellipsis">1.10 Da regra de negócio ao caso de teste</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#fluxograma-fórmula-e-código" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Fluxograma, fórmula e código</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#trilha-de-ferramentas-o-que-é-versionamento" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Trilha de ferramentas: o que é versionamento?</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#o-atendente-v0-as-regras-da-cantina-no-papel" class="md-nav__link livro-secao--2"><span class="md-ellipsis">O atendente v0: as regras da cantina no papel</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#exercícios-resolvidos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Exercícios resolvidos</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#exercício-1--proposição-ou-não-adaptado-de-cespe-banco-do-brasil-2007-apud-barros-2015--exemplo-comentado" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 1 — Proposição ou não? (adaptado de Cespe, Banco do Brasil, 2007, apud BARROS, 2015) — exemplo comentado</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#exercício-2--premissas-e-conclusão" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 2 — Premissas e conclusão</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#exercício-3--formalização" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 3 — Formalização</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#exercício-4--tabela-verdade-com-três-proposições" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 4 — Tabela-verdade com três proposições</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#exercício-5--classificação" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 5 — Classificação</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#exercício-6--negação-no-estilo-de-concurso" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 6 — Negação no estilo de concurso</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#exercício-7--de-morgan-na-regra-do-pix" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 7 — De Morgan na regra do Pix</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#exercício-8--da-regra-ao-teste-o-combo" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 8 — Da regra ao teste: o combo</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#exercícios-propostos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Exercícios propostos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#sem-olhar-para-cima" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Sem olhar para cima</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#resumo" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Resumo</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-01-logica/#leituras-complementares" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Leituras complementares</span></a></li>
+      </ul>
+    </li>
+            
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Algoritmos e ambiente
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2. Algoritmos e ambiente
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../codigo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programas da unidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P = NP
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P = NP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#conferir-é-fácil-encontrar-também-é" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conferir é fácil. Encontrar também é?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-significam-p-e-np" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que significam P e NP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-rápido-quer-dizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que &quot;rápido&quot; quer dizer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#por-que-isso-importa-para-quem-programa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por que isso importa para quem programa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#para-ir-além" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Para ir além
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+            
+            
+              
+    <li class="livro-secoes">
+      <p class="livro-secoes__titulo">Seções da unidade</p>
+      
+      <ul>
+          
+  <li class="md-nav__item"><a href="../#apresentação" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Apresentação</span></a></li>
+          
+  <li class="md-nav__item"><a href="../#objetivos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Objetivos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../#conexões-com-outras-unidades" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Conexões com outras unidades</span></a></li>
+          
+  <li class="md-nav__item"><a href="../#mapa-da-unidade" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Mapa da unidade</span></a></li>
+          
+  <li class="md-nav__item"><a href="../#palavras-chave" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Palavras-chave</span></a></li>
+          
+  <li class="md-nav__item"><a href="../#aquecimento" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Aquecimento</span></a></li>
+          
+  <li class="md-nav__item"><a href="../#desenvolvendo-o-conteúdo" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Desenvolvendo o conteúdo</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#21-o-que-é-um-algoritmo" class="md-nav__link livro-secao--3"><span class="md-ellipsis">2.1 O que é um algoritmo?</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#22-pensamento-computacional" class="md-nav__link livro-secao--3"><span class="md-ellipsis">2.2 Pensamento computacional</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#23-três-formas-de-representar-um-algoritmo" class="md-nav__link livro-secao--3"><span class="md-ellipsis">2.3 Três formas de representar um algoritmo</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#24-programas-e-o-computador-por-dentro" class="md-nav__link livro-secao--3"><span class="md-ellipsis">2.4 Programas e o computador por dentro</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#25-linguagens-de-programação-e-seus-níveis" class="md-nav__link livro-secao--3"><span class="md-ellipsis">2.5 Linguagens de programação e seus níveis</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#26-compiladores-e-interpretadores" class="md-nav__link livro-secao--3"><span class="md-ellipsis">2.6 Compiladores e interpretadores</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#27-preparando-o-ambiente-python-e-vs-code" class="md-nav__link livro-secao--3"><span class="md-ellipsis">2.7 Preparando o ambiente: Python e VS Code</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#28-o-primeiro-programa-e-os-primeiros-erros" class="md-nav__link livro-secao--3"><span class="md-ellipsis">2.8 O primeiro programa e os primeiros erros</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#29-um-problema-três-estilos-paradigmas-de-programação" class="md-nav__link livro-secao--3"><span class="md-ellipsis">2.9 Um problema, três estilos: paradigmas de programação</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#210-integridade-e-ia" class="md-nav__link livro-secao--3"><span class="md-ellipsis">2.10 Integridade e IA</span></a></li>
+          
+  <li class="md-nav__item"><a href="../#fluxograma-fórmula-e-código" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Fluxograma, fórmula e código</span></a></li>
+          
+  <li class="md-nav__item"><a href="../#trilha-de-ferramentas-primeiro-repositório-github-e-primeiro-ambiente-virtual" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Trilha de ferramentas: primeiro repositório, GitHub e primeiro ambiente virtual</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#instalar-e-configurar-o-git" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Instalar e configurar o Git</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#criar-o-repositório-e-fazer-o-primeiro-commit" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Criar o repositório e fazer o primeiro commit</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#criar-o-primeiro-ambiente-virtual" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Criar o primeiro ambiente virtual</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#o-arquivo-gitignore" class="md-nav__link livro-secao--3"><span class="md-ellipsis">O arquivo .gitignore</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#publicar-no-github-criar-o-repositório-remoto" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Publicar no GitHub: criar o repositório remoto</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#publicar-no-github-ligar-e-enviar" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Publicar no GitHub: ligar e enviar</span></a></li>
+          
+  <li class="md-nav__item"><a href="../#o-atendente-v1-o-algoritmo-do-atendimento" class="md-nav__link livro-secao--2"><span class="md-ellipsis">O atendente v1: o algoritmo do atendimento</span></a></li>
+          
+  <li class="md-nav__item"><a href="../#exercícios-resolvidos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Exercícios resolvidos</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#exercício-1--propriedades-de-um-algoritmo-exemplo-comentado" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 1 — Propriedades de um algoritmo (exemplo comentado)</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#exercício-2--a-altura-do-prédio-pela-sombra" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 2 — A altura do prédio pela sombra</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#exercício-3--decomposição-do-pix" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 3 — Decomposição do Pix</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#exercício-4--compilado-ou-interpretado" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 4 — Compilado ou interpretado?</span></a></li>
+            
+  <li class="md-nav__item"><a href="../#exercício-5--lendo-a-mensagem-de-erro" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 5 — Lendo a mensagem de erro</span></a></li>
+          
+  <li class="md-nav__item"><a href="../#exercícios-propostos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Exercícios propostos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../#sem-olhar-para-cima" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Sem olhar para cima</span></a></li>
+          
+  <li class="md-nav__item"><a href="../#resumo" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Resumo</span></a></li>
+          
+  <li class="md-nav__item"><a href="../#leituras-complementares" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Leituras complementares</span></a></li>
+      </ul>
+    </li>
+            
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../unidade-03-dados-e-operadores/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Dados e operadores
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3. Dados e operadores
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidade-03-dados-e-operadores/codigo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programas da unidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+            
+            
+              
+    <li class="livro-secoes">
+      <p class="livro-secoes__titulo">Seções da unidade</p>
+      
+      <ul>
+          
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#apresentação" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Apresentação</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#objetivos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Objetivos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#conexões-com-outras-unidades" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Conexões com outras unidades</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#mapa-da-unidade" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Mapa da unidade</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#palavras-chave" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Palavras-chave</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#aquecimento" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Aquecimento</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#desenvolvendo-o-conteúdo" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Desenvolvendo o conteúdo</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#31-variáveis-e-atribuição" class="md-nav__link livro-secao--3"><span class="md-ellipsis">3.1 Variáveis e atribuição</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#32-tipos-de-dados" class="md-nav__link livro-secao--3"><span class="md-ellipsis">3.2 Tipos de dados</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#33-conversão-entre-tipos" class="md-nav__link livro-secao--3"><span class="md-ellipsis">3.3 Conversão entre tipos</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#34-entrada-de-dados-input" class="md-nav__link livro-secao--3"><span class="md-ellipsis">3.4 Entrada de dados: input()</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#35-saída-de-dados-print-e-f-strings" class="md-nav__link livro-secao--3"><span class="md-ellipsis">3.5 Saída de dados: print() e f-strings</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#36-operadores-aritméticos" class="md-nav__link livro-secao--3"><span class="md-ellipsis">3.6 Operadores aritméticos</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#37-operadores-relacionais" class="md-nav__link livro-secao--3"><span class="md-ellipsis">3.7 Operadores relacionais</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#38-operadores-lógicos-a-u1-dentro-do-python" class="md-nav__link livro-secao--3"><span class="md-ellipsis">3.8 Operadores lógicos: a U1 dentro do Python</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#39-teste-de-mesa" class="md-nav__link livro-secao--3"><span class="md-ellipsis">3.9 Teste de mesa</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#fluxograma-fórmula-e-código" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Fluxograma, fórmula e código</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#trilha-de-ferramentas-um-commit-por-versão" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Trilha de ferramentas: um commit por versão</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#boas-mensagens-de-commit" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Boas mensagens de commit</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#o-atendente-v2-perguntar-e-calcular" class="md-nav__link livro-secao--2"><span class="md-ellipsis">O atendente v2: perguntar e calcular</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#exercícios-resolvidos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Exercícios resolvidos</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#exercício-1--distância-entre-dois-pontos-exemplo-comentado" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 1 — Distância entre dois pontos (exemplo comentado)</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#exercício-2--média-ponderada" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 2 — Média ponderada</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#exercício-3--conversor-de-idade" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 3 — Conversor de idade</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#exercício-4--comprando-uma-bicicleta" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 4 — Comprando uma bicicleta</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#exercício-5--salgados-em-caixas" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 5 — Salgados em caixas</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#exercício-6--a-tabela-verdade-da-condicional" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 6 — A tabela-verdade da condicional</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#exercício-7--teste-de-mesa-com-troca-de-valores" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 7 — Teste de mesa com troca de valores</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#exercícios-propostos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Exercícios propostos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#sem-olhar-para-cima" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Sem olhar para cima</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#resumo" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Resumo</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-03-dados-e-operadores/#leituras-complementares" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Leituras complementares</span></a></li>
+      </ul>
+    </li>
+            
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../unidade-04-condicionais/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Condicionais
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4. Condicionais
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidade-04-condicionais/codigo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programas da unidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+            
+            
+              
+    <li class="livro-secoes">
+      <p class="livro-secoes__titulo">Seções da unidade</p>
+      
+      <ul>
+          
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#apresentação" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Apresentação</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#objetivos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Objetivos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#conexões-com-outras-unidades" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Conexões com outras unidades</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#mapa-da-unidade" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Mapa da unidade</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#palavras-chave" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Palavras-chave</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#aquecimento" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Aquecimento</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#desenvolvendo-o-conteúdo" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Desenvolvendo o conteúdo</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#41-por-que-os-programas-precisam-decidir" class="md-nav__link livro-secao--3"><span class="md-ellipsis">4.1 Por que os programas precisam decidir</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#42-blocos-de-comandos-e-indentação" class="md-nav__link livro-secao--3"><span class="md-ellipsis">4.2 Blocos de comandos e indentação</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#43-se-o-if" class="md-nav__link livro-secao--3"><span class="md-ellipsis">4.3 Se: o if</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#44-se-senão-o-ifelse" class="md-nav__link livro-secao--3"><span class="md-ellipsis">4.4 Se senão: o if/else</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#45-vários-caminhos-o-elif" class="md-nav__link livro-secao--3"><span class="md-ellipsis">4.5 Vários caminhos: o elif</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#46-condições-compostas-e-de-morgan-no-código" class="md-nav__link livro-secao--3"><span class="md-ellipsis">4.6 Condições compostas e De Morgan no código</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#47-decisões-aninhadas--encadeadas" class="md-nav__link livro-secao--3"><span class="md-ellipsis">4.7 Decisões aninhadas × encadeadas</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#48-escolha-caso-o-matchcase" class="md-nav__link livro-secao--3"><span class="md-ellipsis">4.8 Escolha caso: o match/case</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#49-testando-decisões-com-a-tabela-verdade" class="md-nav__link livro-secao--3"><span class="md-ellipsis">4.9 Testando decisões com a tabela-verdade</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#fluxograma-fórmula-e-código" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Fluxograma, fórmula e código</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#trilha-de-ferramentas-escrever-o-readme" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Trilha de ferramentas: escrever o README</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#o-readmemd" class="md-nav__link livro-secao--3"><span class="md-ellipsis">O README.md</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#o-atendente-v3-decidindo-o-que-responder" class="md-nav__link livro-secao--2"><span class="md-ellipsis">O atendente v3: decidindo o que responder</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#exercícios-resolvidos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Exercícios resolvidos</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#exercício-1--situação-do-aluno-no-ifrn-exemplo-comentado" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 1 — Situação do aluno no IFRN (exemplo comentado)</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#exercício-2--ano-bissexto" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 2 — Ano bissexto</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#exercício-3--calculadora-de-áreas-com-menu" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 3 — Calculadora de áreas com menu</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#exercício-4--as-tabelas-verdade-de----e-" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 4 — As tabelas-verdade de ∧, ∨, → e ↔</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#exercício-5--faixas-de-consumo-de-energia" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 5 — Faixas de consumo de energia</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#exercício-6--encontre-o-erro" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 6 — Encontre o erro</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#exercícios-propostos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Exercícios propostos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#sem-olhar-para-cima" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Sem olhar para cima</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#resumo" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Resumo</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-04-condicionais/#leituras-complementares" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Leituras complementares</span></a></li>
+      </ul>
+    </li>
+            
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../unidade-05-repeticoes/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Repetições
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    5. Repetições
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidade-05-repeticoes/codigo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programas da unidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+            
+            
+              
+    <li class="livro-secoes">
+      <p class="livro-secoes__titulo">Seções da unidade</p>
+      
+      <ul>
+          
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#apresentação" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Apresentação</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#objetivos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Objetivos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#conexões-com-outras-unidades" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Conexões com outras unidades</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#mapa-da-unidade" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Mapa da unidade</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#palavras-chave" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Palavras-chave</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#aquecimento" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Aquecimento</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#desenvolvendo-o-conteúdo" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Desenvolvendo o conteúdo</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#51-a-dor-de-repetir-código" class="md-nav__link livro-secao--3"><span class="md-ellipsis">5.1 A dor de repetir código</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#52-enquanto-o-while" class="md-nav__link livro-secao--3"><span class="md-ellipsis">5.2 Enquanto: o while</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#53-laços-infinitos-e-o-limite-de-segurança" class="md-nav__link livro-secao--3"><span class="md-ellipsis">5.3 Laços infinitos e o limite de segurança</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#54-para-o-for-e-o-range" class="md-nav__link livro-secao--3"><span class="md-ellipsis">5.4 Para: o for e o range()</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#55-padrões-de-laço-contador-acumulador-maior-e-menor" class="md-nav__link livro-secao--3"><span class="md-ellipsis">5.5 Padrões de laço: contador, acumulador, maior e menor</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#56-break-continue-e-o-façaenquanto" class="md-nav__link livro-secao--3"><span class="md-ellipsis">5.6 break, continue e o faça..enquanto</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#57-validação-de-entrada-e-tryexcept" class="md-nav__link livro-secao--3"><span class="md-ellipsis">5.7 Validação de entrada e try/except</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#58-vendo-o-laço-girar-o-depurador-do-vs-code" class="md-nav__link livro-secao--3"><span class="md-ellipsis">5.8 Vendo o laço girar: o depurador do VS Code</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#59-o-coração-de-um-agente-o-laço-de-conversa" class="md-nav__link livro-secao--3"><span class="md-ellipsis">5.9 O coração de um agente: o laço de conversa</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#fluxograma-fórmula-e-código" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Fluxograma, fórmula e código</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#o-somatório" class="md-nav__link livro-secao--3"><span class="md-ellipsis">O somatório</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#o-produtório-e-o-fatorial" class="md-nav__link livro-secao--3"><span class="md-ellipsis">O produtório e o fatorial</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#a-média" class="md-nav__link livro-secao--3"><span class="md-ellipsis">A média</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#uma-aproximação-do-número-e" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Uma aproximação do número e</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#trilha-de-ferramentas-voltar-no-tempo-com-o-git" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Trilha de ferramentas: voltar no tempo com o Git</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#descartar-alterações-que-ainda-não-foram-para-um-commit" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Descartar alterações que ainda não foram para um commit</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#recuperar-a-versão-de-um-commit-antigo" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Recuperar a versão de um commit antigo</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#trabalhar-em-mais-de-um-computador" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Trabalhar em mais de um computador</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#o-atendente-v4-a-conversa-em-laço" class="md-nav__link livro-secao--2"><span class="md-ellipsis">O atendente v4: a conversa em laço</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#exercícios-resolvidos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Exercícios resolvidos</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#exercício-1--pares-e-ímpares-de-1-a-n-exemplo-comentado" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 1 — Pares e ímpares de 1 a n (exemplo comentado)</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#exercício-2--a-tabela-verdade-completa-com-laços" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 2 — A tabela-verdade completa, com laços</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#exercício-3--mdc-pelo-algoritmo-de-euclides" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 3 — MDC pelo algoritmo de Euclides</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#exercício-4--números-perfeitos" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 4 — Números perfeitos</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#exercício-5--validar-o-ddd" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 5 — Validar o DDD</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#exercício-6--a-tabuada" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 6 — A tabuada</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#exercícios-propostos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Exercícios propostos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#sem-olhar-para-cima" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Sem olhar para cima</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#resumo" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Resumo</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-05-repeticoes/#leituras-complementares" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Leituras complementares</span></a></li>
+      </ul>
+    </li>
+            
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../unidade-06-listas-strings-matrizes/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Listas, strings e matrizes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    6. Listas, strings e matrizes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidade-06-listas-strings-matrizes/codigo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programas da unidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidade-06-listas-strings-matrizes/complementar-pandas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pandas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+            
+            
+              
+    <li class="livro-secoes">
+      <p class="livro-secoes__titulo">Seções da unidade</p>
+      
+      <ul>
+          
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#apresentação" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Apresentação</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#objetivos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Objetivos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#conexões-com-outras-unidades" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Conexões com outras unidades</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#mapa-da-unidade" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Mapa da unidade</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#palavras-chave" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Palavras-chave</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#aquecimento" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Aquecimento</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#desenvolvendo-o-conteúdo" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Desenvolvendo o conteúdo</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#61-por-que-50-variáveis-não-funcionam" class="md-nav__link livro-secao--3"><span class="md-ellipsis">6.1 Por que 50 variáveis não funcionam</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#62-listas-criar-e-acessar" class="md-nav__link livro-secao--3"><span class="md-ellipsis">6.2 Listas: criar e acessar</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#63-percorrendo-uma-lista" class="md-nav__link livro-secao--3"><span class="md-ellipsis">6.3 Percorrendo uma lista</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#64-modificando-listas" class="md-nav__link livro-secao--3"><span class="md-ellipsis">6.4 Modificando listas</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#65-buscar-e-ordenar-com-o-que-o-python-já-tem" class="md-nav__link livro-secao--3"><span class="md-ellipsis">6.5 Buscar e ordenar com o que o Python já tem</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#66-strings-como-sequências" class="md-nav__link livro-secao--3"><span class="md-ellipsis">6.6 Strings como sequências</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#67-métodos-de-string-e-normalização-de-texto" class="md-nav__link livro-secao--3"><span class="md-ellipsis">6.7 Métodos de string e normalização de texto</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#68-matrizes-listas-de-listas" class="md-nav__link livro-secao--3"><span class="md-ellipsis">6.8 Matrizes: listas de listas</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#69-a-lista-como-memória-do-atendente" class="md-nav__link livro-secao--3"><span class="md-ellipsis">6.9 A lista como memória do atendente</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#fluxograma-fórmula-e-código" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Fluxograma, fórmula e código</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#somatório-sobre-um-vetor" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Somatório sobre um vetor</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#desvio-padrão" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Desvio padrão</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#soma-de-uma-linha-de-matriz" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Soma de uma linha de matriz</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#trilha-de-ferramentas-instalando-pacotes-no-ambiente-virtual" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Trilha de ferramentas: instalando pacotes no ambiente virtual</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#passo-1--ativar-o-ambiente-virtual" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Passo 1 — Ativar o ambiente virtual</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#passo-2--instalar-o-pacote-com-o-pip" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Passo 2 — Instalar o pacote com o pip</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#passo-3--anotar-as-dependências-no-requirementstxt" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Passo 3 — Anotar as dependências no requirements.txt</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#usando-o-rich-no-atendente" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Usando o rich no atendente</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#o-atendente-v5-cardápio-em-lista-memória-e-palavras-chave" class="md-nav__link livro-secao--2"><span class="md-ellipsis">O atendente v5: cardápio em lista, memória e palavras-chave</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#exercícios-resolvidos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Exercícios resolvidos</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#exercício-1--inverter-um-texto-e-retirar-as-vogais-exemplo-comentado" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 1 — Inverter um texto e retirar as vogais (exemplo comentado)</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#exercício-2--linguagem-leet" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 2 — Linguagem &quot;leet&quot;</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#exercício-3--o-mais-caro-do-cardápio-pensado-passo-a-passo" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 3 — O mais caro do cardápio, pensado passo a passo</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#exercício-4--soma-abaixo-da-diagonal-principal" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 4 — Soma abaixo da diagonal principal</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#exercício-5--o-volante-da-lotomania" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 5 — O volante da Lotomania</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#exercício-6--contar-palavras-de-uma-avaliação" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 6 — Contar palavras de uma avaliação</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#exercícios-propostos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Exercícios propostos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#sem-olhar-para-cima" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Sem olhar para cima</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#resumo" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Resumo</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-06-listas-strings-matrizes/#leituras-complementares" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Leituras complementares</span></a></li>
+      </ul>
+    </li>
+            
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../unidade-07-funcoes/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Funções
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    7. Funções
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidade-07-funcoes/codigo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programas da unidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+            
+            
+              
+    <li class="livro-secoes">
+      <p class="livro-secoes__titulo">Seções da unidade</p>
+      
+      <ul>
+          
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#apresentação" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Apresentação</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#objetivos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Objetivos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#conexões-com-outras-unidades" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Conexões com outras unidades</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#mapa-da-unidade" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Mapa da unidade</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#palavras-chave" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Palavras-chave</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#aquecimento" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Aquecimento</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#desenvolvendo-o-conteúdo" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Desenvolvendo o conteúdo</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#71-por-que-modularizar" class="md-nav__link livro-secao--3"><span class="md-ellipsis">7.1 Por que modularizar</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#72-definindo-e-chamando-funções" class="md-nav__link livro-secao--3"><span class="md-ellipsis">7.2 Definindo e chamando funções</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#73-retornar-não-é-imprimir" class="md-nav__link livro-secao--3"><span class="md-ellipsis">7.3 Retornar não é imprimir</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#74-os-tipos-de-parâmetro" class="md-nav__link livro-secao--3"><span class="md-ellipsis">7.4 Os tipos de parâmetro</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#75-escopo-onde-cada-variável-vive" class="md-nav__link livro-secao--3"><span class="md-ellipsis">7.5 Escopo: onde cada variável vive</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#76-cópia-ou-referência-como-o-python-passa-os-argumentos" class="md-nav__link livro-secao--3"><span class="md-ellipsis">7.6 Cópia ou referência? Como o Python passa os argumentos</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#77-docstrings-e-anotações-de-tipo" class="md-nav__link livro-secao--3"><span class="md-ellipsis">7.7 Docstrings e anotações de tipo</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#78-bibliotecas-usando-código-pronto" class="md-nav__link livro-secao--3"><span class="md-ellipsis">7.8 Bibliotecas: usando código pronto</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#79-criando-os-seus-próprios-módulos" class="md-nav__link livro-secao--3"><span class="md-ellipsis">7.9 Criando os seus próprios módulos</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#710-funções-como-ferramentas-refatorando-o-atendente" class="md-nav__link livro-secao--3"><span class="md-ellipsis">7.10 Funções como ferramentas: refatorando o atendente</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#711-para-ir-além-args-e-kwargs" class="md-nav__link livro-secao--3"><span class="md-ellipsis">7.11 Para ir além: *args e **kwargs</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#712-desafio-opcional-recursão" class="md-nav__link livro-secao--3"><span class="md-ellipsis">7.12 Desafio opcional: recursão</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#fluxograma-fórmula-e-código" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Fluxograma, fórmula e código</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#a-função-matemática-e-a-função-do-python" class="md-nav__link livro-secao--3"><span class="md-ellipsis">A função matemática e a função do Python</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#o-mdc-de-euclides-como-função" class="md-nav__link livro-secao--3"><span class="md-ellipsis">O MDC de Euclides como função</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#trilha-de-ferramentas-configurações-e-chaves-no-env" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Trilha de ferramentas: configurações e chaves no .env</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#passo-1--o-arquivo-env" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Passo 1 — O arquivo .env</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#passo-2--tirar-o-env-do-git" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Passo 2 — Tirar o .env do Git</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#passo-3--ler-o-env-no-programa" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Passo 3 — Ler o .env no programa</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#passo-4--documentação" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Passo 4 — Documentação</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#o-atendente-v6-o-atendente-em-módulos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">O atendente v6: o atendente em módulos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#exercícios-resolvidos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Exercícios resolvidos</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#exercício-1--média-e-situação-com-funções-exemplo-comentado" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 1 — Média e situação com funções (exemplo comentado)</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#exercício-2--fatorial-iterativo-e-recursivo" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 2 — Fatorial iterativo e recursivo</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#exercício-3--a-biblioteca-libmatpy" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 3 — A biblioteca libmat.py</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#exercício-4--libvetor-funções-para-listas" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 4 — LibVetor: funções para listas</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#exercício-5--escopo-o-que-é-impresso" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 5 — Escopo: o que é impresso?</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#exercício-6--o-mais-caro-vira-ferramenta" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 6 — O mais caro vira ferramenta</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#exercícios-propostos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Exercícios propostos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#sem-olhar-para-cima" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Sem olhar para cima</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#resumo" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Resumo</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-07-funcoes/#leituras-complementares" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Leituras complementares</span></a></li>
+      </ul>
+    </li>
+            
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../unidade-08-dicionarios-tuplas-excecoes/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Dicionários, tuplas e erros
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    8. Dicionários, tuplas e erros
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidade-08-dicionarios-tuplas-excecoes/codigo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programas da unidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidade-08-dicionarios-tuplas-excecoes/complementar-persistencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JSON, CSV e pandas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidade-08-dicionarios-tuplas-excecoes/complementar-requisitos-e-testes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Do requisito ao teste
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidade-08-dicionarios-tuplas-excecoes/complementar-metodos-especiais/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Métodos especiais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidade-08-dicionarios-tuplas-excecoes/complementar-verificacao-formal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verificação formal e SDD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+            
+            
+              
+    <li class="livro-secoes">
+      <p class="livro-secoes__titulo">Seções da unidade</p>
+      
+      <ul>
+          
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#apresentação" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Apresentação</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#objetivos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Objetivos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#conexões-com-outras-unidades" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Conexões com outras unidades</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#mapa-da-unidade" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Mapa da unidade</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#palavras-chave" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Palavras-chave</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#aquecimento" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Aquecimento</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#desenvolvendo-o-conteúdo" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Desenvolvendo o conteúdo</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#81-o-registro-dicionários" class="md-nav__link livro-secao--3"><span class="md-ellipsis">8.1 O registro: dicionários</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#82-coleções-de-registros-listas-de-dicionários" class="md-nav__link livro-secao--3"><span class="md-ellipsis">8.2 Coleções de registros: listas de dicionários</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#83-tuplas-o-que-não-deve-mudar" class="md-nav__link livro-secao--3"><span class="md-ellipsis">8.3 Tuplas: o que não deve mudar</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#84-lista-tupla-ou-dicionário" class="md-nav__link livro-secao--3"><span class="md-ellipsis">8.4 Lista, tupla ou dicionário?</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#85-exceções-tratando-o-que-pode-dar-errado" class="md-nav__link livro-secao--3"><span class="md-ellipsis">8.5 Exceções: tratando o que pode dar errado</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#86-json-o-dicionário-em-forma-de-texto" class="md-nav__link livro-secao--3"><span class="md-ellipsis">8.6 JSON: o dicionário em forma de texto</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#87-o-crud-de-pedidos" class="md-nav__link livro-secao--3"><span class="md-ellipsis">8.7 O CRUD de pedidos</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#88-desmontando-um-agente" class="md-nav__link livro-secao--3"><span class="md-ellipsis">8.8 Desmontando um agente</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#fluxograma-fórmula-e-código" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Fluxograma, fórmula e código</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#trilha-de-ferramentas-branches-e-pull-requests" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Trilha de ferramentas: branches e pull requests</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#passo-a-passo" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Passo a passo</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#documentação-final" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Documentação final</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#o-atendente-v7-projeto-final" class="md-nav__link livro-secao--2"><span class="md-ellipsis">O atendente v7: projeto final</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#revisão-final" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Revisão final</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#exercícios-resolvidos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Exercícios resolvidos</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#exercício-1--corrigindo-o-defeito-do-crud-exemplo-comentado" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 1 — Corrigindo o defeito do CRUD (exemplo comentado)</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#exercício-2--agenda-com-ddd-e-estado" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 2 — Agenda com DDD e estado</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#exercício-3--floricultura-com-estoque-ideal" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 3 — Floricultura com estoque ideal</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#exercício-4--caixa-de-compras-com-tabela-de-preços" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 4 — Caixa de compras com tabela de preços</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#exercício-5--ranking-de-filmes" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 5 — Ranking de filmes</span></a></li>
+            
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#exercício-6--o-pedido-de-maior-valor" class="md-nav__link livro-secao--3"><span class="md-ellipsis">Exercício 6 — O pedido de maior valor</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#exercícios-propostos" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Exercícios propostos</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#sem-olhar-para-cima" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Sem olhar para cima</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#resumo" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Resumo</span></a></li>
+          
+  <li class="md-nav__item"><a href="../../unidade-08-dicionarios-tuplas-excecoes/#leituras-complementares" class="md-nav__link livro-secao--2"><span class="md-ellipsis">Leituras complementares</span></a></li>
+      </ul>
+    </li>
+            
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materiais complementares
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Materiais complementares
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../complementares/documentacao-repositorio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentando o repositório
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../complementares/pesquisas-ia-e-aprendizagem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pesquisas sobre IA e aprendizagem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+            
+            
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apêndices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Apêndices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../apendices/a-trilha-de-ferramentas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A. Trilha de ferramentas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../apendices/b-glossario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B. Glossário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../apendices/c-erros-comuns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C. Erros comuns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../referencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referências
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+            
+            
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sobre-este-livro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sobre este livro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#conferir-é-fácil-encontrar-também-é" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conferir é fácil. Encontrar também é?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-significam-p-e-np" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que significam P e NP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-rápido-quer-dizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que &quot;rápido&quot; quer dizer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#por-que-isso-importa-para-quem-programa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por que isso importa para quem programa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#para-ir-além" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Para ir além
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="material-complementar-p--np-a-pergunta-de-um-milhão-de-dólares">Material complementar: P = NP, a pergunta de um milhão de dólares</h1>
+<p><a href="../">← Voltar à Unidade 2</a></p>
+<blockquote>
+<p><strong>Para ir além.</strong> Um texto curto, para curiosos, sobre uma das maiores perguntas em aberto da computação.</p>
+</blockquote>
+<h2 id="conferir-é-fácil-encontrar-também-é">Conferir é fácil. Encontrar também é?</h2>
+<p>Comece com uma pergunta simples: <strong>se conferir uma resposta é fácil, encontrar a resposta também é?</strong></p>
+<p><strong>Sudoku.</strong> Alguém entrega a você um Sudoku todo preenchido e pergunta: &quot;está certo?&quot;. Você olha cada linha, cada coluna e cada quadrado 3×3 e confere se não há números repetidos. Em poucos minutos, tem a resposta. Agora tente <strong>resolver</strong> um Sudoku difícil do zero. Pode levar horas. E num Sudoku gigante, de 100×100, a quantidade de possibilidades a testar fica astronômica.</p>
+<p><strong>A escala da cantina.</strong> Dona Francisca precisa montar a escala de atendentes da semana respeitando a disponibilidade de todos, o limite de horas de cada um e o mínimo de pessoas em cada turno. Montar a escala é difícil: com 10 atendentes e 15 turnos, as combinações passam de bilhões. Mas, se alguém trouxer uma escala pronta, <strong>conferir</strong> se ela respeita todas as regras é rápido: basta olhar turno por turno.</p>
+<div class="diagrama">flowchart LR
+    accTitle: Conferir uma solução contra encontrar uma solução
+    subgraph C[&quot;Conferir uma solução&quot;]
+        c1[&quot;Escala pronta&quot;] --&gt; c2[&quot;Olhar turno por turno&quot;] --&gt; c3([&quot;Válida ou não: rápido&quot;])
+    end
+    subgraph E[&quot;Encontrar uma solução&quot;]
+        e1[&quot;Regras&quot;] --&gt; e2[&quot;Testar combinações...&lt;br&gt;bilhões delas&quot;] --&gt; e3([&quot;Uma escala válida: lento?&quot;])
+    end
+    classDef processo fill:#e1effc,stroke:#2a6fbd,stroke-width:2px,color:#0d2f57
+    classDef fim fill:#4b5563,stroke:#1f2937,stroke-width:2px,color:#ffffff
+    class c1,c2,e1,e2 processo
+    class c3,e3 fim
+</div>
+<p><strong>Descrição do diagrama:</strong> Dois quadros. Conferir uma solução: com a escala pronta, basta olhar turno por turno, e a resposta, válida ou não, sai rápido. Encontrar uma solução: a partir das regras, é preciso testar combinações, bilhões delas, até achar uma escala válida, e fica a pergunta se isso é lento.</p>
+<h2 id="o-que-significam-p-e-np">O que significam P e NP</h2>
+<p>Os cientistas da computação agrupam os problemas pelo <strong>tempo</strong> que um algoritmo leva para resolvê-los, conforme o tamanho da entrada cresce:</p>
+<p>As definições abaixo são informais; as precisas estão em <a href="../../referencias/#ref-gersting-2016">Gersting (2016, seção 9.4)</a>.</p>
+<ul>
+<li><strong>P</strong> é o grupo dos problemas que sabemos <strong>resolver</strong> rapidamente. Exemplos: ordenar uma lista de nomes, encontrar o caminho mais curto num mapa, somar os itens de um pedido.</li>
+<li><strong>NP</strong> é o grupo dos problemas cuja solução sabemos <strong>conferir</strong> rapidamente. O Sudoku e a escala estão aqui.</li>
+</ul>
+<p>Todo problema de P também está em NP (se você consegue resolver rápido, consegue conferir rápido: é só resolver e comparar). A grande pergunta é o contrário:</p>
+<blockquote>
+<p><strong>Todo problema que é fácil de conferir também é fácil de resolver?</strong> Em símbolos: <strong>P = NP?</strong></p>
+</blockquote>
+<p>Ninguém sabe. A pergunta foi formulada em 1971 por Stephen Cook (e, de forma independente, por Leonid Levin) e é um dos sete <strong>Problemas do Milênio</strong> do <a href="../../referencias/#ref-clay">Clay Mathematics Institute</a>, que oferece <strong>um milhão de dólares</strong> a quem resolvê-la. A maioria dos pesquisadores acredita que P ≠ NP, mas ninguém conseguiu provar.</p>
+<h2 id="o-que-rápido-quer-dizer">O que &quot;rápido&quot; quer dizer</h2>
+<p>&quot;Rápido&quot;, aqui, não tem a ver com a velocidade do seu computador. Tem a ver com <strong>quanto o número de passos cresce quando a entrada cresce</strong>:</p>
+<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table>
+<thead>
+<tr>
+<th style="text-align:right">Tamanho da entrada (n)</th>
+<th style="text-align:right">Algoritmo que faz n² passos</th>
+<th style="text-align:right">Algoritmo que faz 2ⁿ passos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">10</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">1.024</td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td style="text-align:right">400</td>
+<td style="text-align:right">1.048.576</td>
+</tr>
+<tr>
+<td style="text-align:right">50</td>
+<td style="text-align:right">2.500</td>
+<td style="text-align:right">1.125.899.906.842.624</td>
+</tr>
+<tr>
+<td style="text-align:right">100</td>
+<td style="text-align:right">10.000</td>
+<td style="text-align:right">mais de 10³⁰</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>O primeiro algoritmo cresce devagar: é considerado &quot;rápido&quot; (dizemos que é <strong>polinomial</strong>, por isso a letra P). O segundo dobra a cada item novo (<strong>exponencial</strong>): com n = 100, um computador que testasse um bilhão de combinações por segundo levaria cerca de 40 trilhões de anos, milhares de vezes a idade do universo. Você pode ver isso em Python:</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span> <span class="o">**</span> <span class="n">n</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>10 100 1024
+20 400 1048576
+50 2500 1125899906842624
+100 10000 1267650600228229401496703205376
+</code></pre></div>
+<p>Lembra do 2ⁿ? É o número de linhas de uma tabela-verdade com n proposições (Unidade 1). Descobrir se <strong>existe</strong> alguma linha em que uma fórmula lógica é verdadeira (o chamado <strong>problema da satisfatibilidade</strong>, ou SAT) foi justamente o primeiro problema que Cook mostrou ser &quot;o mais difícil de NP&quot;. Conferir uma linha é fácil; a dificuldade é que podem existir 2ⁿ linhas.</p>
+<h2 id="por-que-isso-importa-para-quem-programa">Por que isso importa para quem programa</h2>
+<ul>
+<li><strong>Segurança na internet.</strong> A criptografia que protege o Pix, as senhas e o cadeado do HTTPS depende de problemas que são <strong>fáceis de conferir</strong> e, até onde sabemos, <strong>difíceis de resolver</strong>. Se alguém provasse que P = NP com um algoritmo prático, boa parte da segurança digital precisaria ser reinventada.</li>
+<li><strong>Problemas do dia a dia.</strong> Montar escalas, horários de aula, rotas de entrega e cortes de material são problemas difíceis desse tipo. Na prática, programadores usam soluções &quot;boas o suficiente&quot; (aproximações e heurísticas) em vez da solução perfeita.</li>
+<li><strong>Eficiência.</strong> Na Unidade 6, você vai ver que o <code>in</code> de uma lista olha item por item (a <strong>busca linear</strong>) e, na Unidade 8, que o dicionário encontra uma chave sem percorrer tudo. É o primeiro contato com a pergunta &quot;quantos passos meu algoritmo faz quando a lista cresce?&quot;.</li>
+</ul>
+<h2 id="para-ir-além">Para ir além</h2>
+<ul>
+<li>CLAY MATHEMATICS INSTITUTE. <a href="https://www.claymath.org/millennium/p-vs-np/">P vs NP Problem</a> (em inglês).</li>
+<li>GERSTING, J. L. <em>Fundamentos matemáticos para a ciência da computação</em>. 7. ed. LTC, 2016. Seções 3.3 (análise de algoritmos) e 9.4 (P, NP e problemas NP-completos).</li>
+<li>DOWNEY, A. B. <em>Pense em Python</em>. <a href="https://penseallen.github.io/PensePython2e/B-analise-algorit.html">Apêndice B — Análise de algoritmos</a>.</li>
+</ul>
+
+<script src="../../recursos/mermaid.min.js"></script>
+<script src="../../recursos/diagramas.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../codigo/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Programas da unidade">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Programas da unidade
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../unidade-03-dados-e-operadores/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Unidade 3 — Guardando e transformando dados: variáveis, tipos, E/S e operadores">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                Unidade 3 — Guardando e transformando dados: variáveis, tipos, E/S e operadores
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Prof. Thiago Medeiros Barros · IFRN · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../recursos/menu.js"></script>
+      
+    
+  </body>
+</html>

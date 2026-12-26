@@ -1,0 +1,48 @@
+/* Ajustes do site do livro sobre o tema Material. */
+.md-typeset .diagrama { overflow-x: auto; text-align: center; margin: 1em 0; }
+.md-typeset .diagrama:not([data-processed]) { visibility: hidden; }
+.md-typeset details > summary { cursor: pointer; }
+.md-typeset .katex-display { overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
+.md-typeset .task-list-item { list-style: none; }
+
+/* Aviso embaixo do diagrama que não coube na tela (ver diagramas.js). */
+.md-typeset .diagrama-dica { margin-top: -.5em; text-align: center; font-size: .7rem; color: var(--md-default-fg-color--light); }
+.md-typeset .diagrama-dica[hidden] { display: none; }
+
+/* Caixa "Objeto interativo": roxa, com uma seta de mouse no lugar do ícone. */
+:root {
+  --icone-objeto: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 2v17l4.5-4.4 2.9 6.6 2.8-1.2-2.9-6.5H19z"/></svg>');
+}
+.md-typeset .admonition.objeto { border-color: #6b2a9e; }
+.md-typeset .objeto > .admonition-title { background-color: #6b2a9e1a; }
+.md-typeset .objeto > .admonition-title::before {
+  background-color: #6b2a9e;
+  -webkit-mask-image: var(--icone-objeto);
+  mask-image: var(--icone-objeto);
+}
+
+/* Nomes de arquivo na primeira coluna: o tema quebra a linha em qualquer letra
+   ("requirements.tx" + "t"). Aqui, só depois de um hífen. */
+.md-typeset table:not([class]) td:first-child a > code { word-break: normal; overflow-wrap: normal; }
+
+/* Tabelas de 7 colunas ou mais: as colunas centralizadas (V/F e fórmulas) ficam
+   mais estreitas e o cabeçalho delas não quebra de linha. Sem isso, o tema dá
+   100px a cada coluna e a tabela não cabe na página. */
+.md-typeset table:not([class]) th[style*="center"]:first-child:nth-last-child(n+7),
+.md-typeset table:not([class]) th:first-child:nth-last-child(n+7) ~ th[style*="center"] { min-width: 2.5rem; white-space: nowrap; }
+
+/* Citação no texto: o link leva à referência, que fica destacada para se achar
+   logo na lista, mesmo quando a página não tem mais para onde rolar. */
+.md-typeset a[id^="ref-"] { scroll-margin-top: 4.5rem; }
+.md-typeset li:has(> a[id^="ref-"]:target) { background-color: #fff3c4; border-radius: .1rem; }
+
+/* Seções de cada unidade no menu do celular (ver tema/partials/nav-item.html).
+   Na tela larga, o sumário já aparece à direita do texto. */
+@media screen and (min-width: 76.25em) {
+  .livro-secoes { display: none; }
+}
+.livro-secoes ul { margin: 0; padding: 0; list-style: none; }
+.livro-secoes__titulo { margin: 0; padding: .8rem .8rem .3rem; border-top: .05rem solid var(--md-default-fg-color--lightest); font-size: .7rem; font-weight: 700; color: var(--md-default-fg-color--light); }
+.livro-secoes .md-nav__item { border-top: 0; }
+.md-nav--primary .livro-secoes .md-nav__link { margin: 0; padding: .45rem .8rem; }
+.md-nav--primary .livro-secoes .livro-secao--3 { padding-left: 1.6rem; }

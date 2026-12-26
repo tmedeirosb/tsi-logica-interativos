@@ -1,0 +1,107 @@
+<!doctype html>
+<!--
+  Construtor de tabela-verdade (Unidade 1)
+
+  A página é feita de quatro arquivos:
+    index.html   o que existe na página: títulos, campos e botões
+    estilo.css   a aparência: cores, tamanhos e posições
+    logica.js    a lógica: lê a fórmula e calcula V ou F (comece por aqui)
+    tela.js      a tela: responde aos cliques e desenha a tabela
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Construtor de tabela-verdade</title>
+    <link rel="stylesheet" href="estilo.css?v=7e30711316" />
+  </head>
+  <body>
+    <main>
+      <!-- Os caminhos de volta para o livro -->
+      <nav class="volta" aria-label="Voltar ao livro">
+        <a href="../unidade-01-logica/#passo-a-passo-uma-regra-de-desconto-com-três-proposições">← Voltar à Unidade 1, seção 1.7</a>
+        <a href="../objetos-interativos/">Todos os objetos</a>
+      </nav>
+
+      <h1>Construtor de tabela-verdade</h1>
+      <p class="intro">
+        Escreva uma fórmula com p, q, r e s e monte a tabela coluna por coluna. Ou compare duas fórmulas e descubra se elas são equivalentes.
+      </p>
+
+      <!-- Escolha entre uma fórmula e duas -->
+      <div class="modos" role="group" aria-label="O que fazer">
+        <button type="button" id="modo1" aria-pressed="true">Uma fórmula</button>
+        <button type="button" id="modo2" aria-pressed="false">Comparar duas fórmulas</button>
+      </div>
+
+      <div class="painel">
+        <!-- Os botões de p, q, r, s e dos conectivos são criados pelo tela.js,
+             dentro das caixas "teclasA" e "teclasB". -->
+        <div class="formula" id="blocoA">
+          <label for="fA">
+            Fórmula
+            <span id="rotuloA"></span>
+          </label>
+          <input id="fA" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="erroA" />
+          <div class="teclas" id="teclasA"></div>
+          <p class="erro" id="erroA" role="status"></p>
+        </div>
+        <div class="formula" id="blocoB" hidden>
+          <label for="fB">Fórmula B</label>
+          <input id="fB" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="erroB" />
+          <div class="teclas" id="teclasB"></div>
+          <p class="erro" id="erroB" role="status"></p>
+        </div>
+        <div class="exemplos">
+          <label for="exemplo">Exemplos da unidade</label>
+          <select id="exemplo"></select>
+        </div>
+      </div>
+
+      <!-- A tabela. O tela.js preenche as caixas vazias daqui -->
+      <section id="resultado" aria-label="Tabela-verdade">
+        <div class="passos">
+          <button type="button" class="principal" id="proximo">Próxima coluna</button>
+          <button type="button" id="tudo">Mostrar tudo</button>
+          <button type="button" id="recomecar">Recomeçar</button>
+        </div>
+        <p class="explica" id="explica" aria-live="polite"></p>
+        <div class="rolagem" id="tabela" tabindex="0" role="region" aria-label="Tabela, role para o lado se não couber"></div>
+        <div id="veredito" aria-live="polite"></div>
+      </section>
+
+      <details>
+        <summary>Regras de escrita</summary>
+        <ul>
+          <li>Use só p, q, r e s, com até 3 conectivos em cada fórmula. A negação conta como conectivo.</li>
+          <li>Ordem de precedência: ¬, depois ∧, ∨, → e ↔. O ⊻ não tem posição na ordem: junto de outro conectivo, use parênteses.</li>
+          <li>
+            Pelo teclado, você pode digitar:
+            <b>não</b>
+            ou
+            <b>~</b>
+            (¬),
+            <b>e</b>
+            ou
+            <b>&amp;</b>
+            (∧),
+            <b>ou</b>
+            ou
+            <b>|</b>
+            (∨),
+            <b>xou</b>
+            (⊻),
+            <b>-&gt;</b>
+            (→),
+            <b>&lt;-&gt;</b>
+            (↔).
+          </li>
+        </ul>
+      </details>
+    </main>
+
+    <!-- A ordem importa: o tela.js usa as funções do logica.js -->
+    <script src="logica.js?v=118e996408"></script>
+    <script src="tela.js?v=850b0160f2"></script>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" width="820" height="560" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="t">Esquema: o depurador do VS Code parado num ponto de parada</title>
+  <desc id="d">Janela do VS Code durante a depuração do programa das notas. 1: bolinha vermelha na margem da linha 6, soma = soma + nota, que está destacada em amarelo porque é a próxima a ser executada. 2: barra do depurador no alto, com os botões Continue, Step Over, Step Into, Step Out, Restart e Stop. 3: painel Variables, à esquerda, mostrando aprovados 1, i 2, maior 70.0, menor 70.0, n 5, nota 85.0 e soma 70.0.</desc>
+  <rect x="0" y="0" width="820" height="560" rx="14" fill="#f6f8fa" stroke="#57606a" stroke-width="2"/>
+  <rect x="24" y="24" width="772" height="410" rx="8" fill="#1e1e1e" stroke="#3c3c3c"/>
+  <rect x="24" y="24" width="772" height="30" rx="8" fill="#323233"/><rect x="24" y="44" width="772" height="10" fill="#323233"/>
+  <circle cx="44" cy="39" r="6" fill="#ff5f57"/><circle cx="64" cy="39" r="6" fill="#febc2e"/><circle cx="84" cy="39" r="6" fill="#28c840"/>
+  <text x="410" y="44" fill="#cccccc" font-size="13" text-anchor="middle">notas.py — Visual Studio Code</text>
+  <!-- painel de variáveis -->
+  <rect x="24" y="54" width="230" height="380" fill="#252526"/>
+  <text x="38" y="80" fill="#bbbbbb" font-size="12" font-weight="bold" letter-spacing="1">RUN AND DEBUG</text>
+  <text x="38" y="108" fill="#cccccc" font-size="12" font-weight="bold">▾ VARIABLES</text>
+  <text x="50" y="132" fill="#cccccc" font-size="12">▾ Locals</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="13">
+    <text x="66" y="156"><tspan fill="#9cdcfe">aprovados</tspan><tspan fill="#cccccc"> = </tspan><tspan fill="#b5cea8">1</tspan></text>
+    <text x="66" y="178"><tspan fill="#9cdcfe">i</tspan><tspan fill="#cccccc"> = </tspan><tspan fill="#b5cea8">2</tspan></text>
+    <text x="66" y="200"><tspan fill="#9cdcfe">maior</tspan><tspan fill="#cccccc"> = </tspan><tspan fill="#b5cea8">70.0</tspan></text>
+    <text x="66" y="222"><tspan fill="#9cdcfe">menor</tspan><tspan fill="#cccccc"> = </tspan><tspan fill="#b5cea8">70.0</tspan></text>
+    <text x="66" y="244"><tspan fill="#9cdcfe">n</tspan><tspan fill="#cccccc"> = </tspan><tspan fill="#b5cea8">5</tspan></text>
+    <text x="66" y="266"><tspan fill="#9cdcfe">nota</tspan><tspan fill="#cccccc"> = </tspan><tspan fill="#b5cea8">85.0</tspan></text>
+    <text x="66" y="288"><tspan fill="#9cdcfe">soma</tspan><tspan fill="#cccccc"> = </tspan><tspan fill="#b5cea8">70.0</tspan></text>
+  </g>
+  <text x="38" y="330" fill="#cccccc" font-size="12" font-weight="bold">▸ WATCH</text>
+  <text x="38" y="356" fill="#cccccc" font-size="12" font-weight="bold">▸ CALL STACK</text>
+  <!-- editor -->
+  <rect x="254" y="54" width="542" height="380" fill="#1e1e1e"/>
+    <rect x="294" y="236" width="502" height="19" fill="#4b4b18"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="13">
+    <g fill="#858585" text-anchor="end">
+      <text x="300" y="150">1</text><text x="300" y="170">2</text><text x="300" y="190">3</text><text x="300" y="210">4</text>
+      <text x="300" y="230">5</text><text x="300" y="250" fill="#c6c6c6">6</text><text x="300" y="270">7</text><text x="300" y="290">8</text>
+      <text x="300" y="310">9</text><text x="300" y="330">10</text><text x="300" y="350">11</text><text x="300" y="370">12</text>
+    </g>
+    <g fill="#d4d4d4">
+      <text x="314" y="150">n = <tspan fill="#dcdcaa">int</tspan>(<tspan fill="#dcdcaa">input</tspan>(<tspan fill="#ce9178">"Quantos alunos? "</tspan>))</text>
+      <text x="314" y="170">soma = <tspan fill="#b5cea8">0</tspan></text>
+      <text x="314" y="190">aprovados = <tspan fill="#b5cea8">0</tspan></text>
+      <text x="314" y="210"><tspan fill="#c586c0">for</tspan> i <tspan fill="#c586c0">in</tspan> <tspan fill="#dcdcaa">range</tspan>(<tspan fill="#b5cea8">1</tspan>, n + <tspan fill="#b5cea8">1</tspan>):</text>
+      <text x="314" y="230">    nota = <tspan fill="#dcdcaa">float</tspan>(<tspan fill="#dcdcaa">input</tspan>(<tspan fill="#ce9178">f"Nota do aluno {i}: "</tspan>))</text>
+      <text x="314" y="250">    soma = soma + nota</text>
+      <text x="314" y="270">    <tspan fill="#c586c0">if</tspan> nota &gt;= <tspan fill="#b5cea8">60</tspan>:</text>
+      <text x="314" y="290">        aprovados = aprovados + <tspan fill="#b5cea8">1</tspan></text>
+      <text x="314" y="310">    <tspan fill="#c586c0">if</tspan> i == <tspan fill="#b5cea8">1</tspan>:</text>
+      <text x="314" y="330">        maior = nota</text>
+      <text x="314" y="350">        menor = nota</text>
+      <text x="314" y="370">    <tspan fill="#c586c0">else</tspan>:</text>
+    </g>
+  </g>
+  <!-- ponto de parada e seta da linha atual -->
+  <circle cx="264" cy="245" r="6" fill="#e51400"/>
+  <path d="M274 239 l8 6 l-8 6 z" fill="#ffcc00"/>
+  <!-- barra do depurador -->
+  <rect x="470" y="62" width="250" height="30" rx="4" fill="#333333" stroke="#454545"/>
+  <g stroke-width="2" fill="none">
+    <path d="M484 70 v14 M490 70 l10 7 l-10 7 z" stroke="#75beff" fill="#75beff"/>
+    <path d="M520 82 a9 9 0 0 1 16 -6 M536 70 v7 h-7" stroke="#75beff"/><circle cx="528" cy="86" r="2.5" fill="#75beff" stroke="none"/>
+    <path d="M565 68 v12 M559 75 l6 6 l6 -6" stroke="#75beff"/><circle cx="565" cy="87" r="2.5" fill="#75beff" stroke="none"/>
+    <path d="M601 84 v-12 M595 77 l6 -6 l6 6" stroke="#75beff"/><circle cx="601" cy="87" r="2.5" fill="#75beff" stroke="none"/>
+    <path d="M630 77 a8 8 0 1 0 3 -6 M633 66 v6 h-6" stroke="#89d185"/>
+    <rect x="662" y="70" width="14" height="14" fill="#f48771" stroke="none"/>
+  </g>
+  <g fill="#cccccc" font-size="10" text-anchor="middle">
+    <text x="492" y="108">F5</text><text x="528" y="108">F10</text><text x="565" y="108">F11</text><text x="601" y="108">⇧F11</text><text x="669" y="108">⇧F5</text>
+  </g>
+  <!-- chamadas -->
+  <rect x="258" y="230" width="40" height="30" rx="4" fill="none" stroke="#ff6a6a" stroke-width="3"/>
+  <rect x="464" y="58" width="262" height="56" rx="6" fill="none" stroke="#ff6a6a" stroke-width="3"/>
+  <rect x="30" y="94" width="218" height="204" rx="6" fill="none" stroke="#ff6a6a" stroke-width="3"/>
+  <g font-size="15" font-weight="bold" text-anchor="middle">
+    <circle cx="270" cy="286" r="15" fill="#d1242f" stroke="#ffffff" stroke-width="2"/><text x="270" y="292" fill="#ffffff">1</text>
+    <circle cx="746" cy="86" r="15" fill="#d1242f" stroke="#ffffff" stroke-width="2"/><text x="746" y="92" fill="#ffffff">2</text>
+    <circle cx="232" cy="316" r="15" fill="#d1242f" stroke="#ffffff" stroke-width="2"/><text x="232" y="322" fill="#ffffff">3</text>
+  </g>
+  <!-- legenda -->
+  <g font-size="14" fill="#1f2328">
+    <text x="36" y="466"><tspan font-weight="bold">1</tspan> Ponto de parada: clique na margem, ao lado do número da linha. A seta amarela marca a</text>
+    <text x="52" y="486">próxima linha a ser executada (ela ainda não rodou).</text>
+    <text x="36" y="512"><tspan font-weight="bold">2</tspan> Barra do depurador: Continue (F5), Step Over (F10), Step Into (F11), Step Out e Stop (⇧F5).</text>
+    <text x="36" y="538"><tspan font-weight="bold">3</tspan> Painel Variables: o valor de cada variável neste momento.</text>
+  </g>
+</svg>

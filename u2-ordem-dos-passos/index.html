@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  Coloque o atendimento em ordem (Unidade 2)
+
+  A página é feita de quatro arquivos:
+    index.html   o que existe na página: títulos, campos e botões
+    estilo.css   a aparência: cores, tamanhos e posições
+    logica.js    a lógica: executa os passos na ordem dada (comece por aqui)
+    tela.js      a tela: responde a quem digita, arrasta e clica
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coloque o atendimento em ordem</title>
+    <link rel="stylesheet" href="estilo.css?v=0ad8f36af9" />
+  </head>
+  <body>
+    <main>
+      <!-- Os caminhos de volta para o livro -->
+      <nav class="volta" aria-label="Voltar ao livro">
+        <a href="../unidade-02-algoritmos/#21-o-que-é-um-algoritmo">← Voltar à Unidade 2, seção 2.1</a>
+        <a href="../objetos-interativos/">Todos os objetos</a>
+      </nav>
+
+      <h1>Coloque o atendimento em ordem</h1>
+      <p class="intro">
+        Você é quem programa o atendente da cantina. Coloque os passos em ordem e mande executar. O atendente obedece ao pé da letra: não adivinha nem corrige nada.
+      </p>
+
+      <h2>O seu algoritmo</h2>
+      <p class="como">
+        Digite o número de cada passo ou arraste os passos pelo ☰.
+      </p>
+      <!-- O tela.js cria aqui um item para cada passo -->
+      <ol class="algoritmo" id="algoritmo"></ol>
+      <p class="aviso" id="aviso" aria-live="polite"></p>
+
+      <div class="passos">
+        <button type="button" class="principal" id="executar">Executar o algoritmo</button>
+        <button type="button" id="embaralhar">Embaralhar</button>
+      </div>
+
+      <section id="resultado" aria-live="polite" hidden>
+        <h2>O que aconteceu</h2>
+        <ol class="conversa" id="conversa"></ol>
+        <div id="veredito"></div>
+      </section>
+    </main>
+
+    <!-- A ordem importa: o tela.js usa as funções do logica.js -->
+    <script src="logica.js?v=132a2c4f5e"></script>
+    <script src="tela.js?v=1b1a2acd34"></script>
+  </body>
+</html>
