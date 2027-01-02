@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  Listas desalinhadas ou dicionário? (Unidade 8)
+
+  A página é feita de quatro arquivos:
+    index.html   o que existe na página: títulos, campos e botões
+    estilo.css   a aparência: cores, tamanhos e posições
+    logica.js    a lógica: mexe nos dois cardápios (comece por aqui)
+    tela.js      a tela: responde aos cliques e desenha o resultado
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Listas desalinhadas ou dicionário?</title>
+    <link rel="stylesheet" href="estilo.css?v=582cf0e7e9" />
+  </head>
+  <body>
+    <main>
+      <!-- Os caminhos de volta para o livro -->
+      <nav class="volta" aria-label="Voltar ao livro">
+        <a href="../unidade-08-dicionarios-tuplas-excecoes/#o-cardápio-como-dicionário">← Voltar à Unidade 8, seção 8.1</a>
+        <a href="../objetos-interativos/">Todos os objetos</a>
+      </nav>
+
+      <h1>Listas desalinhadas ou dicionário?</h1>
+      <p class="intro">
+        O mesmo cardápio, guardado de dois jeitos: em duas listas paralelas e em um dicionário. Faça uma mudança e confira se cada item continua com o preço certo.
+      </p>
+
+      <h2>Mude o cardápio</h2>
+      <!-- Os botões das mudanças são criados pelo tela.js -->
+      <div class="passos" id="mudancas"></div>
+      <p class="explica" id="explica" aria-live="polite"></p>
+
+      <div class="lados">
+        <section class="painel">
+          <h2>Duas listas paralelas</h2>
+          <pre class="saida" id="codigoListas"></pre>
+          <div class="rolagem" id="tabelaListas" tabindex="0" role="region" aria-label="Tabela das duas listas, role para o lado se não couber"></div>
+        </section>
+        <section class="painel">
+          <h2>Um dicionário</h2>
+          <pre class="saida" id="codigoDicionario"></pre>
+          <div class="rolagem" id="tabelaDicionario" tabindex="0" role="region" aria-label="Tabela do dicionário, role para o lado se não couber"></div>
+        </section>
+      </div>
+
+      <h2>Quanto custa?</h2>
+      <div class="painel">
+        <div>
+          <label for="item">O cliente pergunta o preço de</label>
+          <select id="item"></select>
+        </div>
+        <div class="lados" id="respostas" aria-live="polite"></div>
+      </div>
+      <button type="button" id="recomecar">Recomeçar</button>
+    </main>
+
+    <!-- A ordem importa: o tela.js usa as funções do logica.js -->
+    <script src="logica.js?v=aa6c3b2ec6"></script>
+    <script src="tela.js?v=b367bd7ea1"></script>
+  </body>
+</html>

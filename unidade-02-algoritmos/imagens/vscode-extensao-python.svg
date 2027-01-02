@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="t">Esquema: instalando a extensão Python no VS Code</title>
+  <desc id="d">Janela do VS Code. 1: na barra lateral esquerda, o ícone de Extensões, formado por quatro quadradinhos. 2: no painel de extensões, a busca com a palavra Python. 3: no resultado Python, publicado pela Microsoft, o botão azul Install.</desc>
+  <rect x="0" y="0" width="800" height="440" rx="14" fill="#f6f8fa" stroke="#57606a" stroke-width="2"/>
+  <!-- janela -->
+  <rect x="30" y="30" width="740" height="380" rx="8" fill="#1e1e1e" stroke="#3c3c3c"/>
+  <rect x="30" y="30" width="740" height="30" rx="8" fill="#323233"/>
+  <rect x="30" y="50" width="740" height="10" fill="#323233"/>
+  <circle cx="50" cy="45" r="6" fill="#ff5f57"/><circle cx="70" cy="45" r="6" fill="#febc2e"/><circle cx="90" cy="45" r="6" fill="#28c840"/>
+  <text x="400" y="50" fill="#cccccc" font-size="13" text-anchor="middle">Visual Studio Code</text>
+  <!-- barra de atividades -->
+  <rect x="30" y="60" width="56" height="350" fill="#333333"/>
+  <g fill="none" stroke="#858585" stroke-width="2">
+    <rect x="45" y="78" width="22" height="26" rx="2"/>
+    <circle cx="55" cy="135" r="9"/><line x1="61" y1="141" x2="69" y2="149"/>
+    <circle cx="50" cy="180" r="4"/><circle cx="64" cy="194" r="4"/><path d="M50 184 v12 M50 190 q0 -6 14 0"/>
+  </g>
+  <!-- ícone de extensões (destacado) -->
+  <rect x="30" y="218" width="3" height="40" fill="#ffffff"/>
+  <g fill="#ffffff">
+    <rect x="45" y="230" width="10" height="10"/><rect x="57" y="230" width="10" height="10"/>
+    <rect x="45" y="242" width="10" height="10"/><rect x="60" y="222" width="10" height="10" transform="rotate(45 65 227)"/>
+  </g>
+  <!-- painel de extensões -->
+  <rect x="86" y="60" width="300" height="350" fill="#252526"/>
+  <text x="102" y="86" fill="#bbbbbb" font-size="12" font-weight="bold" letter-spacing="1">EXTENSIONS</text>
+  <rect x="102" y="100" width="268" height="28" fill="#3c3c3c" stroke="#007fd4"/>
+  <text x="112" y="119" fill="#ffffff" font-size="14">Python</text>
+  <!-- resultado -->
+  <rect x="94" y="142" width="284" height="74" fill="#04395e"/>
+  <rect x="104" y="154" width="40" height="40" rx="4" fill="#3776ab"/>
+  <path d="M116 162 h10 a4 4 0 0 1 4 4 v8 h-14 a4 4 0 0 0 -4 4 v6 a4 4 0 0 1 4 -4" fill="#ffd43b"/>
+  <text x="154" y="168" fill="#ffffff" font-size="15" font-weight="bold">Python</text>
+  <text x="154" y="186" fill="#cccccc" font-size="12">Python support</text>
+  <text x="154" y="204" fill="#cccccc" font-size="12">Microsoft</text>
+  <circle cx="218" cy="200" r="6" fill="#3794ff"/><path d="M215 200 l2 2 l4 -4" stroke="#ffffff" stroke-width="1.6" fill="none"/>
+  <rect x="306" y="190" width="62" height="20" rx="2" fill="#0e639c"/>
+  <text x="337" y="204" fill="#ffffff" font-size="12" text-anchor="middle">Install</text>
+  <rect x="94" y="222" width="284" height="56" fill="#252526"/>
+  <rect x="104" y="230" width="40" height="40" rx="4" fill="#555555"/>
+  <text x="154" y="246" fill="#999999" font-size="14">Pylance</text>
+  <text x="154" y="264" fill="#777777" font-size="12">Microsoft</text>
+  <!-- área do editor -->
+  <text x="578" y="210" fill="#6a6a6a" font-size="14" text-anchor="middle">área do editor</text>
+  <!-- chamadas -->
+  <g font-size="15" font-weight="bold" text-anchor="middle">
+    <circle cx="58" cy="290" r="15" fill="#d1242f" stroke="#ffffff" stroke-width="2"/><text x="58" y="296" fill="#ffffff">1</text>
+    <line x1="58" y1="275" x2="58" y2="258" stroke="#d1242f" stroke-width="3"/>
+    <circle cx="398" cy="114" r="15" fill="#d1242f" stroke="#ffffff" stroke-width="2"/><text x="398" y="120" fill="#ffffff">2</text>
+    <circle cx="398" cy="200" r="15" fill="#d1242f" stroke="#ffffff" stroke-width="2"/><text x="398" y="206" fill="#ffffff">3</text>
+  </g>
+  <rect x="300" y="186" width="74" height="28" rx="4" fill="none" stroke="#d1242f" stroke-width="3"/>
+  <rect x="98" y="96" width="276" height="36" rx="4" fill="none" stroke="#d1242f" stroke-width="3"/>
+  <rect x="36" y="214" width="44" height="48" rx="4" fill="none" stroke="#d1242f" stroke-width="3"/>
+  <!-- legenda -->
+  <rect x="418" y="272" width="344" height="118" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <g font-size="14" fill="#1f2328">
+    <text x="432" y="300"><tspan font-weight="bold">1</tspan> Clique no ícone de Extensões (Ctrl+Shift+X).</text>
+    <text x="432" y="326"><tspan font-weight="bold">2</tspan> Digite Python na busca.</text>
+    <text x="432" y="352"><tspan font-weight="bold">3</tspan> No item publicado pela Microsoft,</text>
+    <text x="450" y="372">clique em Install.</text>
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+  Cópia ou referência? (Unidade 7)
+
+  A página é feita de quatro arquivos:
+    index.html   o que existe na página: títulos, campos e botões
+    estilo.css   a aparência: cores, tamanhos e posições
+    logica.js    a lógica: imita as etiquetas e os objetos do Python (comece por aqui)
+    tela.js      a tela: responde aos cliques e desenha o resultado
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cópia ou referência?</title>
+    <link rel="stylesheet" href="estilo.css?v=a15b40351f" />
+  </head>
+  <body>
+    <main>
+      <!-- Os caminhos de volta para o livro -->
+      <nav class="volta" aria-label="Voltar ao livro">
+        <a href="../unidade-07-funcoes/#76-cópia-ou-referência-como-o-python-passa-os-argumentos">← Voltar à Unidade 7, seção 7.6</a>
+        <a href="../objetos-interativos/">Todos os objetos</a>
+      </nav>
+
+      <h1>Cópia ou referência?</h1>
+      <p class="intro">
+        Uma função recebe o seu pedido e mexe nele. O original muda? Dê o seu palpite, execute linha por linha e siga as setas.
+      </p>
+
+      <div class="painel">
+        <div>
+          <label for="caso">Caso</label>
+          <select id="caso"></select>
+        </div>
+        <div>
+          <p class="pergunta" id="pergunta"></p>
+          <!-- Os botões do palpite são criados pelo tela.js -->
+          <div class="palpites" id="palpites" role="group" aria-labelledby="pergunta"></div>
+        </div>
+      </div>
+
+      <div class="passos">
+        <button type="button" class="principal" id="proximo">Próxima linha</button>
+        <button type="button" id="voltar">Voltar</button>
+        <button type="button" id="recomecar">Recomeçar</button>
+      </div>
+      <p class="explica" id="explica" aria-live="polite"></p>
+
+      <ol class="codigo" id="codigo"></ol>
+
+      <h2>A memória</h2>
+      <div class="memoria" id="memoria">
+        <!-- As setas ficam por cima das caixas. O tela.js desenha cada uma. -->
+        <svg id="setas" aria-hidden="true"></svg>
+        <div class="nomes">
+          <div class="quadro" id="global"></div>
+          <div class="quadro local" id="local"></div>
+        </div>
+        <div class="objetos" id="objetos"></div>
+      </div>
+
+      <h2>O que aparece na tela</h2>
+      <pre class="saida" id="saida"></pre>
+      <div id="veredito" aria-live="polite"></div>
+    </main>
+
+    <!-- A ordem importa: o tela.js usa as funções do logica.js -->
+    <script src="logica.js?v=a05d79e2cb"></script>
+    <script src="tela.js?v=1f0db5375a"></script>
+  </body>
+</html>

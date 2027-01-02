@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  Variáveis são etiquetas (Unidade 3)
+
+  A página é feita de quatro arquivos:
+    index.html   o que existe na página: títulos, campos e botões
+    estilo.css   a aparência: cores, tamanhos e posições
+    logica.js    a lógica: executa o programa linha a linha (comece por aqui)
+    tela.js      a tela: responde aos cliques e desenha o resultado
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Variáveis são etiquetas</title>
+    <link rel="stylesheet" href="estilo.css?v=0cb24884d9" />
+  </head>
+  <body>
+    <main>
+      <!-- Os caminhos de volta para o livro -->
+      <nav class="volta" aria-label="Voltar ao livro">
+        <a href="../unidade-03-dados-e-operadores/#variáveis-são-etiquetas-não-caixas">← Voltar à Unidade 3, seção 3.1</a>
+        <a href="../objetos-interativos/">Todos os objetos</a>
+      </nav>
+
+      <h1>Variáveis são etiquetas</h1>
+      <p class="intro">
+        Execute o programa uma linha por vez e veja cada etiqueta (a variável) ser colada em um valor. Antes de avançar, tente prever o que vai mudar.
+      </p>
+
+      <div class="painel">
+        <div>
+          <label for="programa">Programa</label>
+          <select id="programa"></select>
+        </div>
+      </div>
+
+      <div class="passos">
+        <button type="button" class="principal" id="proximo">Próxima linha</button>
+        <button type="button" id="voltar">Voltar</button>
+        <button type="button" id="recomecar">Recomeçar</button>
+      </div>
+      <p class="explica" id="explica" aria-live="polite"></p>
+
+      <h2>O programa</h2>
+      <ol class="codigo" id="codigo"></ol>
+
+      <h2>A memória</h2>
+      <div class="memoria" id="memoria"></div>
+
+      <h2>O que aparece na tela</h2>
+      <pre class="saida" id="saida"></pre>
+
+      <h2>O teste de mesa</h2>
+      <div class="rolagem" id="tabela" tabindex="0" role="region" aria-label="Teste de mesa, role para o lado se não couber"></div>
+    </main>
+
+    <!-- A ordem importa: o tela.js usa as funções do logica.js -->
+    <script src="logica.js?v=fd69819987"></script>
+    <script src="tela.js?v=b5e40192dc"></script>
+  </body>
+</html>

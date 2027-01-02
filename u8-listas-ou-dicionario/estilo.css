@@ -1,0 +1,296 @@
+/* estilo.css: as cores, os tamanhos e as posições da página. */
+
+/* ----- As cores da página, cada uma com um nome ----- */
+
+:root {
+  --tinta: #1b2733;
+  --suave: #52606d;
+  --linha: #cbd5df;
+  --fundo: #f5f7f9;
+  --azul: #2a6fbd;
+  --azul-claro: #e1effc;
+  --azul-escuro: #0d2f57;
+  --verde: #0b6b50;
+  --verde-claro: #cfeedd;
+  --verm: #96200b;
+  --verm-claro: #f9d3c8;
+  --amar: #fdf0b5;
+  --amar-b: #a87400;
+}
+
+/* ----- Regras gerais ----- */
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+}
+
+h1 {
+  font-size: 1.65rem;
+  line-height: 1.2;
+  margin: 0 0 6px;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0;
+}
+
+.volta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 20px;
+  margin-bottom: 16px;
+}
+
+.volta a {
+  color: var(--azul);
+  padding: 8px 0;   /* aumenta a área do toque no celular */
+}
+
+.intro {
+  color: var(--suave);
+  max-width: 62ch;
+  margin-bottom: 20px;
+}
+
+/* ----- Botões, campos e listas de escolha ----- */
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--linha);
+  background: #fff;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 6px 14px;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--azul);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #8795a3;
+  border-radius: 8px;
+  background: #fff;
+  padding: 6px 12px;
+}
+
+.painel {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.painel > * + * {
+  margin-top: 14px;
+}
+
+.passos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.principal {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ----- A explicação de cada passo e o resultado final ----- */
+
+.explica {
+  border-left: 4px solid var(--azul);
+  background: var(--azul-claro);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  min-height: 3.2em;
+}
+
+.veredito {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--verde);
+  background: var(--verde-claro);
+}
+
+.veredito.nao {
+  border-color: var(--verm);
+  background: #fdeae4;
+}
+
+.veredito strong {
+  display: block;
+  font-size: 1.15rem;
+}
+
+/* ----- Os comandos em Python ----- */
+
+.saida {
+  background: #1b2733;
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-height: 2.8em;
+  margin: 0 0 16px;
+  white-space: pre-wrap;
+  font-family: ui-monospace, Consolas, Menlo, monospace;
+  font-size: 0.95rem;
+}
+
+/* O aviso que aparece enquanto não há nada para mostrar. */
+.saida.vazia {
+  color: #c3ced9;
+  font-style: italic;
+}
+
+/* ----- A tabela. Em tela estreita, só ela rola para o lado ----- */
+
+.rolagem {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  text-align: center;
+  border-bottom: 1px solid #e3e9ee;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+thead th {
+  background: #eef2f5;
+}
+
+td.mudou {
+  background: var(--amar);
+  font-weight: 700;
+}
+
+/* ----- As listas de um lado, o dicionário do outro ----- */
+
+.lados {
+  display: grid;
+  /* Lado a lado só quando cabem 410px para cada um, o que a tabela das listas ocupa. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr));
+  gap: 16px;
+}
+
+.lados .painel {
+  min-width: 0;
+}
+
+.lados > * {
+  margin-top: 0;
+}
+
+.lados .saida {
+  min-height: 4.6em;
+}
+
+/* Um item que está com o preço de outro. */
+tr.errado > * {
+  background: var(--verm-claro);
+}
+
+.resposta {
+  border: 2px solid var(--verde);
+  background: var(--verde-claro);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.resposta.errada {
+  border-color: var(--verm);
+  background: #fdeae4;
+}
+
+.resposta code,
+.resposta strong {
+  display: block;
+}
+
+/* Menos espaço nas células, para a tabela caber na metade da página. */
+.lados th,
+.lados td {
+  padding: 8px;
+}
+
+/* No celular, tudo fica mais junto, para a coluna "confere?" aparecer sem rolar. */
+@media (max-width: 520px) {
+  .lados .painel {
+    padding: 10px;
+  }
+
+  .lados th,
+  .lados td {
+    padding: 8px 4px;
+    font-size: 0.9rem;
+  }
+}

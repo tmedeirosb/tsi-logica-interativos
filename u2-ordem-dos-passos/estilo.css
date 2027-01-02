@@ -1,0 +1,294 @@
+/* estilo.css: as cores, os tamanhos e as posições da página. */
+
+/* ----- As cores da página, cada uma com um nome ----- */
+
+:root {
+  --tinta: #1b2733;
+  --suave: #52606d;
+  --linha: #cbd5df;
+  --fundo: #f5f7f9;
+  --azul: #2a6fbd;
+  --azul-claro: #e1effc;
+  --azul-escuro: #0d2f57;
+  --verde: #0b6b50;
+  --verde-claro: #cfeedd;
+  --verm: #96200b;
+  --verm-claro: #f9d3c8;
+  --amar: #fdf0b5;
+  --amar-b: #a87400;
+}
+
+/* ----- Regras gerais ----- */
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+}
+
+h1 {
+  font-size: 1.65rem;
+  line-height: 1.2;
+  margin: 0 0 6px;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0;
+}
+
+.volta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 20px;
+  margin-bottom: 16px;
+}
+
+.volta a {
+  color: var(--azul);
+  padding: 8px 0;   /* aumenta a área do toque no celular */
+}
+
+.intro {
+  color: var(--suave);
+  max-width: 62ch;
+  margin-bottom: 20px;
+}
+
+/* ----- Botões, campos e listas de escolha ----- */
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--linha);
+  background: #fff;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 6px 14px;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--azul);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #8795a3;
+  border-radius: 8px;
+  background: #fff;
+  padding: 6px 12px;
+}
+
+.painel {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.painel > * + * {
+  margin-top: 14px;
+}
+
+.passos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.principal {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ----- A explicação de cada passo e o resultado final ----- */
+
+.explica {
+  border-left: 4px solid var(--azul);
+  background: var(--azul-claro);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  min-height: 3.2em;
+}
+
+.veredito {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--verde);
+  background: var(--verde-claro);
+}
+
+.veredito.nao {
+  border-color: var(--verm);
+  background: #fdeae4;
+}
+
+.veredito strong {
+  display: block;
+  font-size: 1.15rem;
+}
+
+/* ----- A lista de passos do algoritmo ----- */
+
+.como,
+.aviso {
+  color: var(--suave);
+  margin-bottom: 10px;
+}
+
+.aviso {
+  min-height: 1.5em;   /* guarda o lugar: a página não pula quando o texto aparece */
+}
+
+.algoritmo {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.algoritmo li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;   /* deixa o balão ir para a linha de baixo */
+  gap: 8px;
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  padding: 6px 4px 6px 8px;
+  margin-bottom: 6px;
+  cursor: grab;
+}
+
+.algoritmo .numero {
+  width: 46px;
+  padding: 4px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.algoritmo .texto {
+  flex: 1;
+  user-select: none;   /* arrastar não deve selecionar o texto */
+  -webkit-user-select: none;
+}
+
+.algoritmo .alca {
+  width: 44px;
+  line-height: 44px;
+  text-align: center;
+  color: var(--suave);
+  touch-action: none;  /* na alça, o dedo arrasta em vez de rolar a página */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.algoritmo .arrastando {
+  position: relative;
+  z-index: 1;          /* passa por cima dos vizinhos */
+  border-color: var(--azul);
+  background: var(--azul-claro);
+  box-shadow: 0 6px 16px rgb(27 39 51 / 25%);
+  cursor: grabbing;
+}
+
+/* ----- O alerta de número repetido ----- */
+
+.algoritmo .numero[aria-invalid="true"] {
+  border: 2px solid var(--verm);
+  background: var(--verm-claro);
+  color: var(--verm);
+}
+
+.balao {
+  position: relative;
+  flex-basis: 100%;
+  margin: 2px 4px 2px 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--verm);
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: default;
+}
+
+/* A ponta do balão: um quadrado girado, embaixo do campo do número. */
+.balao::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 17px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+
+.algoritmo .parou {
+  border: 2px solid var(--verm);
+  background: #fdeae4;
+}
+
+/* ----- A conversa entre o atendente e o cliente ----- */
+
+.conversa {
+  margin: 0;
+  padding-left: 1.6em;
+}
+
+.conversa li {
+  margin-bottom: 8px;
+}
+
+.conversa .problema {
+  color: var(--verm);
+  font-weight: 600;
+}

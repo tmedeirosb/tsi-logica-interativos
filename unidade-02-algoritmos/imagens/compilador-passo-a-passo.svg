@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 344" width="704" height="344" role="img" aria-labelledby="t d">
+  <title id="t">O compilador traduz o programa inteiro antes de executar</title>
+  <desc id="d">O mesmo programa em C, em dois casos. Com um erro na linha 3, puts(total): o compilador lê o programa inteiro, descobre que total não existe e não gera o executável; o programa não roda e nenhuma mensagem dele aparece. Com o erro corrigido, puts("Total: R$ 4"): o compilador lê o programa inteiro e gera o executável, em código de máquina; só então o programa roda e a tela mostra Bom dia!, Suco: R$ 4 e Total: R$ 4.</desc>
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; fill: #1f2937; }
+    .titulo { font-size: 16px; font-weight: bold; }
+    .rotulo { fill: #4b5563; }
+    .forte { font-weight: bold; }
+    .codigo { font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace; }
+    .meio { text-anchor: middle; }
+    rect { stroke-width: 2; }
+    .neutro { fill: #e5e7eb; stroke: #4b5563; }
+    .atual { fill: #fdf0b5; stroke: #a87400; }
+    .erro { fill: #f6bcab; stroke: #96200b; }
+    .tela { fill: #e1effc; stroke: #2a6fbd; }
+    .pronto { fill: #cfeedd; stroke: #0b6b50; }
+    .seta { fill: none; stroke: #4b5563; stroke-width: 2; }
+    .sinal { fill: none; stroke: #1f2937; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .play { fill: #a87400; }
+  </style>
+  <rect width="704" height="344" fill="#ffffff"/>
+  <text x="1" y="18" class="titulo">1. Lê o programa inteiro</text>
+  <text x="257" y="18" class="titulo">2. Traduz tudo</text>
+  <text x="497" y="18" class="titulo">3. Só então executa</text>
+  <!-- com um erro na linha 3 -->
+  <text x="1" y="48" class="rotulo forte">Com um erro na linha 3</text>
+  <rect x="1" y="58" width="222" height="30" rx="6" class="atual"/>
+  <path class="play" d="M12 67l11 6l-11 6z"/>
+  <text x="31" y="78" class="codigo rotulo">1</text>
+  <text x="47" y="78" class="codigo">puts("Bom dia!");</text>
+  <rect x="1" y="92" width="222" height="30" rx="6" class="atual"/>
+  <path class="play" d="M12 101l11 6l-11 6z"/>
+  <text x="31" y="112" class="codigo rotulo">2</text>
+  <text x="47" y="112" class="codigo">puts("Suco: R$ 4");</text>
+  <rect x="1" y="126" width="222" height="30" rx="6" class="erro"/>
+  <path class="sinal" d="M12 136l10 10m0 -10l-10 10"/>
+  <text x="31" y="146" class="codigo rotulo">3</text>
+  <text x="47" y="146" class="codigo forte">puts(total);</text>
+  <path class="seta" d="M227 107L251 107M245 102L251 107L245 112"/>
+  <rect x="257" y="75" width="206" height="64" rx="8" class="erro"/>
+  <text x="360" y="102" class="forte meio">Erro: total não existe</text>
+  <text x="360" y="123" class="meio">nenhum executável gerado</text>
+  <path class="seta" stroke-dasharray="4 4" d="M467 107L491 107"/>
+  <path class="seta" d="M485 102L491 107L485 112"/>
+  <rect x="497" y="58" width="206" height="98" rx="8" class="neutro"/>
+  <text x="600" y="102" class="forte meio">O programa não roda</text>
+  <text x="600" y="123" class="meio">nenhuma mensagem dele</text>
+  <!-- com o erro corrigido -->
+  <text x="1" y="196" class="rotulo forte">Com o erro corrigido</text>
+  <rect x="1" y="206" width="222" height="30" rx="6" class="atual"/>
+  <path class="play" d="M12 215l11 6l-11 6z"/>
+  <text x="31" y="226" class="codigo rotulo">1</text>
+  <text x="47" y="226" class="codigo">puts("Bom dia!");</text>
+  <rect x="1" y="240" width="222" height="30" rx="6" class="atual"/>
+  <path class="play" d="M12 249l11 6l-11 6z"/>
+  <text x="31" y="260" class="codigo rotulo">2</text>
+  <text x="47" y="260" class="codigo">puts("Suco: R$ 4");</text>
+  <rect x="1" y="274" width="222" height="30" rx="6" class="atual"/>
+  <path class="play" d="M12 283l11 6l-11 6z"/>
+  <text x="31" y="294" class="codigo rotulo">3</text>
+  <text x="47" y="294" class="codigo">puts("Total: R$ 4");</text>
+  <path class="seta" d="M227 255L251 255M245 250L251 255L245 260"/>
+  <rect x="257" y="223" width="206" height="64" rx="8" class="pronto"/>
+  <text x="360" y="250" class="forte meio">Executável gerado</text>
+  <text x="360" y="271" class="meio">em código de máquina</text>
+  <path class="seta" d="M467 255L491 255M485 250L491 255L485 260"/>
+  <rect x="497" y="206" width="206" height="98" rx="8" class="tela"/>
+  <text x="509" y="239" class="codigo">Bom dia!</text>
+  <text x="509" y="261" class="codigo">Suco: R$ 4</text>
+  <text x="509" y="283" class="codigo">Total: R$ 4</text>
+  <text x="1" y="336" class="rotulo">Trecho do programa em C: só as três linhas que mostram mensagens.</text>
+</svg>

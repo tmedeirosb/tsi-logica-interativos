@@ -1,0 +1,362 @@
+/* estilo.css: as cores, os tamanhos e as posições da página. */
+
+/* ----- As cores da página, cada uma com um nome. O verde é o V, e o vermelho é o F. ----- */
+
+:root {
+  --tinta: #1b2733;
+  --suave: #52606d;
+  --linha: #cbd5df;
+  --fundo: #f5f7f9;
+  --azul: #2a6fbd;
+  --azul-claro: #e1effc;
+  --azul-escuro: #0d2f57;
+  --verde: #0b6b50;
+  --verde-claro: #cfeedd;
+  --verm: #96200b;
+  --verm-claro: #f9d3c8;
+  --amar: #fdf0b5;
+  --amar-b: #a87400;
+}
+
+/* ----- Regras gerais ----- */
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font:
+    17px/1.5 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+main {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+}
+
+h1 {
+  font-size: 1.65rem;
+  line-height: 1.2;
+  margin: 0 0 6px;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+.volta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 20px;
+  margin-bottom: 16px;
+}
+
+.volta a {
+  color: var(--azul);
+  padding: 8px 0;   /* aumenta a área do toque no celular */
+}
+
+.intro {
+  color: var(--suave);
+  max-width: 62ch;
+  margin-bottom: 20px;
+}
+
+/* ----- Botões, campos e listas ----- */
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--linha);
+  background: #fff;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 6px 14px;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--azul);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* ----- Os botões que escolhem entre uma e duas fórmulas ----- */
+
+.modos {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.modos button[aria-pressed="true"] {
+  background: var(--azul-escuro);
+  border-color: var(--azul-escuro);
+  color: #fff;
+}
+
+/* ----- O painel das fórmulas ----- */
+
+.painel {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.formula + .formula {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--linha);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #8795a3;
+  border-radius: 8px;
+  background: #fff;
+  padding: 6px 12px;
+}
+
+input {
+  font-size: 1.3rem;
+  letter-spacing: 0.03em;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--verm);
+}
+
+.teclas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.teclas button {
+  min-width: 44px;
+  padding: 4px 10px;
+  font-size: 1.1rem;
+}
+
+.teclas .prop {
+  background: var(--azul-claro);
+  border-color: #a9c9ea;
+}
+
+.teclas .acao {
+  font-size: 0.95rem;
+}
+
+.erro {
+  color: var(--verm);
+  margin-top: 8px;
+  min-height: 1.5em;
+}
+
+.exemplos {
+  margin-top: 12px;
+}
+
+/* ----- Os botões que montam a tabela e a explicação de cada passo ----- */
+
+.passos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.passos .principal {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: #fff;
+  font-weight: 600;
+}
+
+.explica {
+  border-left: 4px solid var(--azul);
+  background: var(--azul-claro);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  min-height: 3.2em;
+}
+
+/* ----- A tabela. Em tela estreita, só ela rola para o lado ----- */
+
+.rolagem {
+  position: relative;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  text-align: center;
+  border-bottom: 1px solid #e3e9ee;
+  padding: 0 10px;
+  white-space: nowrap;
+  height: 46px;
+}
+
+tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+thead th {
+  background: #eef2f5;
+}
+
+thead .grupo th {
+  height: 34px;
+  font-size: 0.88rem;
+  color: var(--suave);
+}
+
+.divisa {
+  border-left: 2px solid #9aa8b5;
+}
+
+.num {
+  color: var(--suave);
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+th.final {
+  background: var(--azul-escuro);
+  color: #fff;
+}
+
+th.fonte {
+  background: var(--amar);
+  color: #4a3300;
+}
+
+th.nova {
+  box-shadow: inset 0 -5px var(--azul);
+}
+
+/* ----- As células com V e F ----- */
+
+td button {
+  min-width: 40px;
+  min-height: 36px;
+  padding: 0;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+td .V {
+  background: var(--verde-claro);
+  color: #073b2c;
+}
+
+td .F {
+  background: var(--verm-claro);
+  color: #4d1504;
+}
+
+td .sel {
+  outline: 3px solid var(--tinta);
+  outline-offset: 1px;
+}
+
+td .fonte {
+  border: 2px solid var(--amar-b);
+}
+
+td .vazio {
+  color: #8795a3;
+}
+
+tr.difere > * {
+  background: var(--amar);
+}
+
+/* ----- O resultado final ----- */
+
+.veredito {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--verde);
+  background: var(--verde-claro);
+}
+
+.veredito.nao {
+  border-color: var(--verm);
+  background: #fdeae4;
+}
+
+.veredito.meio {
+  border-color: var(--azul);
+  background: var(--azul-claro);
+}
+
+.veredito strong {
+  display: block;
+  font-size: 1.2rem;
+}
+
+/* ----- As regras de escrita ----- */
+
+details {
+  margin-top: 24px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 9px 0;
+}
+
+details li {
+  margin-bottom: 6px;
+}

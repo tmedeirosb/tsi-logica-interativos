@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+  O laço que acumula o total (Unidade 5)
+
+  A página é feita de quatro arquivos:
+    index.html   o que existe na página: títulos, campos e botões
+    estilo.css   a aparência: cores, tamanhos e posições
+    logica.js    a lógica: executa o laço linha a linha (comece por aqui)
+    tela.js      a tela: responde aos cliques e desenha o resultado
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O laço que acumula o total</title>
+    <link rel="stylesheet" href="estilo.css?v=daaa4e5912" />
+  </head>
+  <body>
+    <main>
+      <!-- Os caminhos de volta para o livro -->
+      <nav class="volta" aria-label="Voltar ao livro">
+        <a href="../unidade-05-repeticoes/#laço-controlado-por-sentinela">← Voltar à Unidade 5, seção 5.2</a>
+        <a href="../objetos-interativos/">Todos os objetos</a>
+      </nav>
+
+      <h1>O laço que acumula o total</h1>
+      <p class="intro">
+        O cliente digita os preços e termina com 0. Acompanhe o laço volta por volta e veja o total crescer. Depois, descubra o defeito das outras versões.
+      </p>
+
+      <div class="painel">
+        <div>
+          <label for="versao">Versão do programa</label>
+          <select id="versao"></select>
+        </div>
+        <div>
+          <label for="precos">Preços que o cliente vai digitar (de 1 a 6, separados por espaço)</label>
+          <input id="precos" value="3.50 4.00 6.00" autocomplete="off" aria-describedby="erro" />
+          <p class="erro" id="erro" role="status"></p>
+        </div>
+      </div>
+
+      <section id="execucao">
+        <div class="passos">
+          <button type="button" class="principal" id="proximo">Próxima linha</button>
+          <button type="button" id="volta">Próxima volta</button>
+          <button type="button" id="tudo">Ir até o fim</button>
+          <button type="button" id="recomecar">Recomeçar</button>
+        </div>
+        <p class="explica" id="explica" aria-live="polite"></p>
+
+        <h2>O que o cliente digita</h2>
+        <div class="entradas" id="entradas"></div>
+
+        <ol class="codigo" id="codigo"></ol>
+
+        <h2>As variáveis agora</h2>
+        <div class="variaveis" id="variaveis"></div>
+
+        <h2>Uma linha para cada volta do laço</h2>
+        <div class="rolagem" id="tabela" tabindex="0" role="region" aria-label="Tabela das voltas, role para o lado se não couber"></div>
+        <div id="veredito" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <!-- A ordem importa: o tela.js usa as funções do logica.js -->
+    <script src="logica.js?v=a75ebd7f33"></script>
+    <script src="tela.js?v=fc3fa66517"></script>
+  </body>
+</html>

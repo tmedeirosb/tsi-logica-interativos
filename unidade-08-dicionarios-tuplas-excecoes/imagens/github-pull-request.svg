@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 600" width="840" height="600" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="t">Esquema: abrindo e integrando um pull request no GitHub</title>
+  <desc id="d">Três telas do GitHub, de cima para baixo. 1: na página do repositório, uma faixa amarela avisa que o ramo crud-pedidos recebeu um push, com o botão verde Compare and pull request. 2: na tela Open a pull request, o ramo crud-pedidos será integrado ao main; há um campo de título, uma descrição e o botão verde Create pull request. 3: na página do pull request, depois da revisão, o botão verde Merge pull request.</desc>
+  <rect x="0" y="0" width="840" height="600" rx="14" fill="#f6f8fa" stroke="#57606a" stroke-width="2"/>
+  <!-- painel 1 -->
+  <rect x="24" y="24" width="580" height="150" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="44" y="56" font-size="16" fill="#0969da">seu-usuario / <tspan font-weight="bold">atendente-cantina</tspan></text>
+  <line x1="24" y1="72" x2="604" y2="72" stroke="#d0d7de"/>
+  <rect x="44" y="92" width="540" height="56" rx="6" fill="#fff8c5" stroke="#d4a72c"/>
+  <text x="62" y="125" font-size="14" fill="#1f2328"><tspan font-weight="bold">crud-pedidos</tspan> had recent pushes 1 minute ago</text>
+  <rect x="398" y="104" width="178" height="32" rx="6" fill="#1f883d"/>
+  <text x="487" y="125" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">Compare &amp; pull request</text>
+  <rect x="392" y="98" width="190" height="44" rx="8" fill="none" stroke="#d1242f" stroke-width="3"/>
+  <!-- painel 2 -->
+  <rect x="24" y="194" width="580" height="220" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="44" y="226" font-size="18" fill="#1f2328">Open a pull request</text>
+  <rect x="44" y="240" width="300" height="26" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="56" y="258" font-size="13" fill="#1f2328">base: <tspan font-weight="bold">main</tspan>  ←  compare: <tspan font-weight="bold">crud-pedidos</tspan></text>
+  <rect x="44" y="278" width="540" height="30" rx="6" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
+  <text x="56" y="298" font-size="14" fill="#1f2328">Inclui o CRUD de pedidos</text>
+  <rect x="44" y="318" width="540" height="50" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="56" y="338" font-size="13" fill="#57606a">O que foi feito: incluir, listar, alterar e cancelar pedidos.</text>
+  <text x="56" y="357" font-size="13" fill="#57606a">Como testar: rode python main.py e siga a tabela de casos de teste.</text>
+  <rect x="440" y="376" width="144" height="30" rx="6" fill="#1f883d"/>
+  <text x="512" y="396" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">Create pull request</text>
+  <rect x="434" y="371" width="156" height="40" rx="8" fill="none" stroke="#d1242f" stroke-width="3"/>
+  <!-- painel 3 -->
+  <rect x="24" y="434" width="580" height="142" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="44" y="464" font-size="18" fill="#1f2328">Inclui o CRUD de pedidos <tspan fill="#57606a">#1</tspan></text>
+  <rect x="44" y="476" width="62" height="24" rx="12" fill="#1f883d"/>
+  <text x="75" y="493" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">Open</text>
+  <text x="116" y="493" font-size="13" fill="#57606a">wants to merge 3 commits into main from crud-pedidos</text>
+  <rect x="44" y="510" width="540" height="56" rx="6" fill="#ffffff" stroke="#1f883d"/>
+  <circle cx="66" cy="538" r="10" fill="#1f883d"/><path d="M61 538 l4 4 l7 -8" stroke="#ffffff" stroke-width="2" fill="none"/>
+  <text x="86" y="543" font-size="13" fill="#1f2328">This branch has no conflicts with the base branch</text>
+  <rect x="434" y="523" width="140" height="30" rx="6" fill="#1f883d"/>
+  <text x="504" y="543" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">Merge pull request</text>
+  <rect x="428" y="518" width="152" height="40" rx="8" fill="none" stroke="#d1242f" stroke-width="3"/>
+  <!-- chamadas e legendas -->
+  <g font-size="15" font-weight="bold" text-anchor="middle">
+    <circle cx="640" cy="120" r="15" fill="#d1242f" stroke="#ffffff" stroke-width="2"/><text x="640" y="126" fill="#ffffff">1</text>
+    <circle cx="640" cy="391" r="15" fill="#d1242f" stroke="#ffffff" stroke-width="2"/><text x="640" y="397" fill="#ffffff">2</text>
+    <circle cx="640" cy="538" r="15" fill="#d1242f" stroke="#ffffff" stroke-width="2"/><text x="640" y="544" fill="#ffffff">3</text>
+  </g>
+  <g font-size="13" fill="#1f2328">
+    <text x="664" y="114">Depois do git push,</text><text x="664" y="132">abra o pedido.</text>
+    <text x="664" y="368">Escreva o título e</text><text x="664" y="386">o que mudou (o que</text><text x="664" y="404">foi feito e como testar).</text>
+    <text x="664" y="532">Depois da revisão,</text><text x="664" y="550">integre ao main.</text>
+  </g>
+</svg>

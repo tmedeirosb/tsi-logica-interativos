@@ -1,0 +1,60 @@
+<!doctype html>
+<!--
+  A lista em movimento (Unidade 6)
+
+  A página é feita de quatro arquivos:
+    index.html   o que existe na página: títulos, campos e botões
+    estilo.css   a aparência: cores, tamanhos e posições
+    logica.js    a lógica: imita os métodos da lista do Python (comece por aqui)
+    tela.js      a tela: responde aos cliques e desenha o resultado
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A lista em movimento</title>
+    <link rel="stylesheet" href="estilo.css?v=50b44943e8" />
+  </head>
+  <body>
+    <main>
+      <!-- Os caminhos de volta para o livro -->
+      <nav class="volta" aria-label="Voltar ao livro">
+        <a href="../unidade-06-listas-strings-matrizes/#64-modificando-listas">← Voltar à Unidade 6, seção 6.4</a>
+        <a href="../objetos-interativos/">Todos os objetos</a>
+      </nav>
+
+      <h1>A lista em movimento</h1>
+      <p class="intro">
+        Mexa no pedido com os métodos de lista do Python e veja quem muda de posição. Antes de clicar, tente prever como a lista vai ficar.
+      </p>
+
+      <div class="painel campos">
+        <div>
+          <label for="item">Item (x)</label>
+          <select id="item"></select>
+        </div>
+        <div>
+          <label for="posicao">Posição (i)</label>
+          <input id="posicao" type="number" step="1" value="0" />
+        </div>
+      </div>
+
+      <!-- Os botões das operações são criados pelo tela.js -->
+      <div class="passos" id="operacoes"></div>
+      <p class="explica" id="explica" aria-live="polite"></p>
+
+      <h2>Antes</h2>
+      <div class="lista" id="antes"></div>
+      <h2>Agora: <span id="tamanho"></span></h2>
+      <div class="lista" id="agora"></div>
+
+      <h2>O que você digitaria no Python</h2>
+      <pre class="saida" id="historico" tabindex="0"></pre>
+      <button type="button" id="recomecar">Recomeçar</button>
+    </main>
+
+    <!-- A ordem importa: o tela.js usa as funções do logica.js -->
+    <script src="logica.js?v=e546757c5f"></script>
+    <script src="tela.js?v=0ce51d2c89"></script>
+  </body>
+</html>

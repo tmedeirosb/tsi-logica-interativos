@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 812" width="340" height="812" role="img" aria-labelledby="t d">
+  <title id="t">O interpretador executa uma instrução de cada vez</title>
+  <desc id="d">Três momentos do mesmo programa de três linhas. Momento 1: o interpretador executa a linha 1, print("Bom dia!"), e a tela mostra Bom dia!. Momento 2: executa a linha 2, print("Suco: R$ 4"), e a tela mostra também Suco: R$ 4. Momento 3: chega à linha 3, print(total), e para com um NameError, porque total não existe. As duas mensagens anteriores continuam na tela.</desc>
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; fill: #1f2937; }
+    .titulo { font-size: 16px; font-weight: bold; }
+    .rotulo { fill: #4b5563; }
+    .forte { font-weight: bold; }
+    .codigo { font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace; }
+    .meio { text-anchor: middle; }
+    rect { stroke-width: 2; }
+    .neutro { fill: #e5e7eb; stroke: #4b5563; }
+    .atual { fill: #fdf0b5; stroke: #a87400; }
+    .erro { fill: #f6bcab; stroke: #96200b; }
+    .tela { fill: #e1effc; stroke: #2a6fbd; }
+    .pronto { fill: #cfeedd; stroke: #0b6b50; }
+    .seta { fill: none; stroke: #4b5563; stroke-width: 2; }
+    .sinal { fill: none; stroke: #1f2937; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .play { fill: #a87400; }
+  </style>
+  <rect width="340" height="812" fill="#ffffff"/>
+  <!-- momento 1 -->
+  <text x="1" y="18" class="titulo">Momento 1</text>
+  <text x="1" y="42" class="rotulo">Programa</text>
+  <rect x="1" y="50" width="338" height="30" rx="6" class="atual"/>
+  <path class="play" d="M12 59l11 6l-11 6z"/>
+  <text x="31" y="70" class="codigo rotulo">1</text>
+  <text x="47" y="70" class="codigo forte">print("Bom dia!")</text>
+  <rect x="1" y="84" width="338" height="30" rx="6" class="neutro"/>
+  <text x="31" y="104" class="codigo rotulo">2</text>
+  <text x="47" y="104" class="codigo">print("Suco: R$ 4")</text>
+  <rect x="1" y="118" width="338" height="30" rx="6" class="neutro"/>
+  <text x="31" y="138" class="codigo rotulo">3</text>
+  <text x="47" y="138" class="codigo">print(total)</text>
+  <path class="seta" d="M170 154L170 176M165 170L170 176L175 170"/>
+  <text x="1" y="178" class="rotulo">Tela</text>
+  <rect x="1" y="186" width="338" height="36" rx="8" class="tela"/>
+  <text x="13" y="208" class="codigo forte">Bom dia!</text>
+  <!-- momento 2 -->
+  <text x="1" y="268" class="titulo">Momento 2</text>
+  <text x="1" y="292" class="rotulo">Programa</text>
+  <rect x="1" y="300" width="338" height="30" rx="6" class="neutro"/>
+  <path class="sinal" d="M11 315l4 5l8 -10"/>
+  <text x="31" y="320" class="codigo rotulo">1</text>
+  <text x="47" y="320" class="codigo">print("Bom dia!")</text>
+  <rect x="1" y="334" width="338" height="30" rx="6" class="atual"/>
+  <path class="play" d="M12 343l11 6l-11 6z"/>
+  <text x="31" y="354" class="codigo rotulo">2</text>
+  <text x="47" y="354" class="codigo forte">print("Suco: R$ 4")</text>
+  <rect x="1" y="368" width="338" height="30" rx="6" class="neutro"/>
+  <text x="31" y="388" class="codigo rotulo">3</text>
+  <text x="47" y="388" class="codigo">print(total)</text>
+  <path class="seta" d="M170 404L170 426M165 420L170 426L175 420"/>
+  <text x="1" y="428" class="rotulo">Tela</text>
+  <rect x="1" y="436" width="338" height="58" rx="8" class="tela"/>
+  <text x="13" y="458" class="codigo">Bom dia!</text>
+  <text x="13" y="480" class="codigo forte">Suco: R$ 4</text>
+  <!-- momento 3 -->
+  <text x="1" y="540" class="titulo">Momento 3</text>
+  <text x="1" y="564" class="rotulo">Programa</text>
+  <rect x="1" y="572" width="338" height="30" rx="6" class="neutro"/>
+  <path class="sinal" d="M11 587l4 5l8 -10"/>
+  <text x="31" y="592" class="codigo rotulo">1</text>
+  <text x="47" y="592" class="codigo">print("Bom dia!")</text>
+  <rect x="1" y="606" width="338" height="30" rx="6" class="neutro"/>
+  <path class="sinal" d="M11 621l4 5l8 -10"/>
+  <text x="31" y="626" class="codigo rotulo">2</text>
+  <text x="47" y="626" class="codigo">print("Suco: R$ 4")</text>
+  <rect x="1" y="640" width="338" height="30" rx="6" class="erro"/>
+  <path class="sinal" d="M12 650l10 10m0 -10l-10 10"/>
+  <text x="31" y="660" class="codigo rotulo">3</text>
+  <text x="47" y="660" class="codigo forte">print(total)</text>
+  <path class="seta" d="M170 676L170 698M165 692L170 698L175 692"/>
+  <text x="1" y="700" class="rotulo">Tela</text>
+  <rect x="1" y="708" width="338" height="102" rx="8" class="tela"/>
+  <text x="13" y="730" class="codigo">Bom dia!</text>
+  <text x="13" y="752" class="codigo">Suco: R$ 4</text>
+  <text x="13" y="774" class="codigo forte">NameError: name 'total'</text>
+  <text x="13" y="796" class="codigo forte">is not defined</text>
+</svg>

@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  O caminho da decisão (Unidade 4)
+
+  A página é feita de quatro arquivos:
+    index.html   o que existe na página: títulos, campos e botões
+    estilo.css   a aparência: cores, tamanhos e posições
+    logica.js    a lógica: percorre os if e elif (comece por aqui)
+    tela.js      a tela: responde aos cliques e desenha o resultado
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O caminho da decisão</title>
+    <link rel="stylesheet" href="estilo.css?v=62334d44e0" />
+  </head>
+  <body>
+    <main>
+      <!-- Os caminhos de volta para o livro -->
+      <nav class="volta" aria-label="Voltar ao livro">
+        <a href="../unidade-04-condicionais/#45-vários-caminhos-o-elif">← Voltar à Unidade 4, seção 4.5</a>
+        <a href="../objetos-interativos/">Todos os objetos</a>
+      </nav>
+
+      <h1>O caminho da decisão</h1>
+      <p class="intro">
+        A cantina dá desconto conforme o total do pedido. Escolha um total e veja por quais linhas o Python passa e quais ele nem chega a testar.
+      </p>
+
+      <div class="painel">
+        <div>
+          <label for="versao">Como o programa foi escrito</label>
+          <select id="versao"></select>
+        </div>
+        <div>
+          <label for="total">Total do pedido, em R$</label>
+          <input id="total" type="number" min="0" step="0.5" value="35" inputmode="decimal" />
+          <div class="valores" id="valores" role="group" aria-label="Totais para testar"></div>
+        </div>
+      </div>
+
+      <div class="passos">
+        <button type="button" class="principal" id="proximo">Próximo passo</button>
+        <button type="button" id="tudo">Ir até o fim</button>
+        <button type="button" id="recomecar">Recomeçar</button>
+      </div>
+      <p class="explica" id="explica" aria-live="polite"></p>
+
+      <ol class="codigo" id="codigo"></ol>
+      <div id="veredito" aria-live="polite"></div>
+
+      <h2 class="regra">A regra da cantina</h2>
+      <ul>
+        <li>a partir de R$ 50: 15%</li>
+        <li>a partir de R$ 30: 10%</li>
+        <li>a partir de R$ 20: 5%</li>
+        <li>abaixo de R$ 20: sem desconto</li>
+      </ul>
+    </main>
+
+    <!-- A ordem importa: o tela.js usa as funções do logica.js -->
+    <script src="logica.js?v=529468e5da"></script>
+    <script src="tela.js?v=9d86aeaee4"></script>
+  </body>
+</html>
